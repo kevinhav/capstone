@@ -581,7 +581,7 @@ viz.confusion_matrices({
 
 
 
-Below are a few recipes each have notable outliers in their features. The Sicilian has traded some of the typical water amount for additional oil as well as specifying Semolina flour, which, after reviewing the base recipe, is likely a limitation of our conversion methodology - the recipe specifies a mix of flours, but we are taking the majority as the `flour_type` class. This would also explain the different ratios of water and fat, as semolina flour has a different absorption rate than bread flour.  The New York style goes without both sugar and fat, which are usually present in these styles, and appears to be a true outlier of the style. These both were classified correctly only 5% and 16% for the New York and Sicilian, respectively.
+Below are a few recipes that each have notable outliers in their features. The Sicilian has traded some of the typical water amount for additional oil as well as specifying Semolina flour, which, after reviewing the base recipe, is likely a limitation of our conversion methodology - the recipe specifies a mix of flours, but we are taking the majority as the `flour_type` class. This would also explain the different ratios of water and fat, as semolina flour has a different absorption rate than bread flour.  The New York style goes without both sugar and fat, which are usually present in these styles, and appears to be a true outlier of the style. These both were classified correctly only 16% and 5% for the New York and Sicilian, respectively.
 
 
 ```{python}
