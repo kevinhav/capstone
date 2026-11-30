@@ -119,11 +119,11 @@ def profile_table(s: Style) -> Markdown:
 
 ### Pilot Study in Pizza Dough Formulations
 
-Attempting to apply statistical analysis is not straightforward; producing even the simplest dish involves many hard-to-measure features, such as the wide range and quality of ingredients, the specificity of heat and time measurements, the various techniques and steps, and again the qualitative and personal evaluation of the result. Culinary dishes often do not present well as an optimization problem, as maximizing taste or texture is both subjective as well as difficult to measure. As such, there is little applied data science in the domain outside of the commercial processed food industry, where the output is measured by shelf life and cost more so than the enjoyment of the output.
+The application of machine learning to the culinary arts has been a common practice in commercial food industries, where optimizing towards shelf life stability, cost, and sales is a common activity. But is there value in statistical analysis, classification, and optimization of recipes for home cooks and independent restauranteurs? The environments these people work in are typically much more localized and harder to control, and are generally focused on the more creative and qualitative outcomes of their work, rather than pure optimization of some metric. The common data all of these activities share is the recipe, which lists the ingredients, their preparation and quantities, and steps to produce the end result. Can the recipe then provide a measurable, statistically meaningful signal we can use to infer an end result, providing useful information to the cook?
 
-Some studies have approached this by focusing on the ingredients. @ahn2011flavor explored this by developing flavor-compound networks to differentiate between Western and Eastern cuisines. @su2014cuisine used supervised machine learning to classify a cuisine based on the presence or absence of ingredients. While both valid approaches, they are not concerned with the optimizing of a particular recipe.
+Some studies have approached this by focusing on the ingredients. @ahn2011flavor explored this by developing flavor-compound networks to differentiate between Western and Eastern cuisines. @su2014cuisine used supervised machine learning to classify a cuisine based on the presence or absence of ingredients with success. We have taken inspiration from both of these studies to guide our approach to be ingredient-focused, disregarding the steps and process which are significantly more difficult to measure consistently.
 
-One sub-domain that circumvents some of these issues is baking. Many baking recipes involve a small list of ingredients, as few as four in many cases - salt, water, flour, and yeast. Additionally, it is quite common to represent these (and any other ingredients) as "baker's percentages", where each ingredient is expressed as a percentage of the amount of flour used. These formulations solve the aforementioned specificity and measurement problems - due to the complex chemical reactions involved in baking, the correct balance and ratios are critical, and so many recipes and dough formulas are expressed in such terms. This is also a relatively unexplored space from an academic perspective, as noted by @covino2023leavening.
+We constrain our research to baking. Many baking recipes involve a small list of ingredients, as few as four in many cases - salt, water, flour, and yeast. Additionally, it is quite common to represent these (and any other ingredients) as "baker's percentages", where each ingredient is expressed as a percentage of the amount of flour used. These formulations solve the aforementioned specificity and measurement problems - due to the complex chemical reactions involved in baking, the correct balance and ratios are critical, and so many recipes and dough formulas are expressed in such terms. This is also a relatively unexplored space from an academic perspective, as noted by @covino2023leavening, which in combination with its constrained ingredient space makes this an interesting sub-domain for our research.
 
 Consider then a baker who wishes to develop a new baked good. The baker likely starts with some idea of the type of product; a baguette, a homestyle loaf, or an Italian boule. The baker then relies on their expertise, knowledge, and experience with the target product to develop an initial formula of baker's percentages they believe will approximate the target style. The recipe is prototyped, evaluated, and iterated until the baker is happy with the result. This process, although quite enjoyable, can be time-consuming and expensive, which is undesirable in a commercial and sometimes residential environment.
 
@@ -243,7 +243,7 @@ profile_table(Style.neapolitan)
 
 ### New York Style
 
-New York style is another well known style originating in New York City, where it is often served as an affordable street food by the slice. These pies are typically much larger and thinner than other styles, with a crisp even crust, baked in commercial ovens, albeit at lower temperatures than Neapolitan. These pies are typically made with commercially sourced ingredients in bulk, including concentrated tomato puree, enriched and refined flours, and commercial yeast.
+New York style is another well known style originating in New York City, where it is often served as an affordable street food by the slice. These pies are typically much larger and thinner than other styles, with a crisp even crust, baked in commercial ovens, albeit at lower temperatures than Neapolitan. These pies are typically made with bulk commercial ingredients, including concentrated tomato puree, enriched and refined flours, and commercial yeast.
 
 ```{python}
 #| label: tbl-profile-new-york
@@ -277,6 +277,9 @@ We followed the below criteria for identifying expert recipes:
 - Popular recipes in pizza-focused online communities and forums, such as pizza-making.com. Popularity was inferred from the presence of a "stickied" forum post, posts provided by community leaders, or other high-traffic content with community acclaim.
 - Recipes expressed in baker's percentages published on independent websites operated by pizza restaurateurs 
 
+@tbl-sources shows the sources we used, with full details including URLs available in the dataset. Note that while the New York style formulas may seem biased by being primarily sourced from \*`pizzamaking.com`, the site acts as an aggregator of recipes submitted by independent authors.
+
+
 ```{python}
 #| label: tbl-sources
 #| tbl-cap: "Recipes per source by style"
@@ -293,7 +296,6 @@ Markdown(
 )
 ```
 
-Note that while the New York style formulas may seem biased by being primarily sourced from \*`pizzamaking.com`, the site acts as an aggregator of recipes submitted by independent authors.
 
 Formulations for our targeted styles were gathered ethically, following site scraping rules and requirements. Most recipes were gathered by hand as raw text.
 
@@ -305,10 +307,11 @@ Each ingredient mass was divided by the flour mass as in @eq-bakers. When a form
 
 Flour blends were uncommon, but present, and so we used the majority by weight to define the flour type. Types were normalized to a finite list of options based on our domain knowledge. For example, King Arthur Sir Lancelot is a relatively high-gluten flour product, and as such would be aliased as a "high gluten" flour type.
 
-
 Sourdough starters, poolishes, or other developed bacterial colonies were converted into respective water, flour, and yeast quantities following expert heuristics.
 
 Volume measurements are a common source of inconsistency - these were first converted to metric measurements by expert guided conversions before then computing the remaining vector quantities. Note that formulas using volume measurements are imprecise by nature, and this convention will bias these formulas.
+
+@tbl-tbl-conversions shows the steps that were necessary to preprocess the data by each style. 
 
 ```{python}
 #| label: tbl-conversions
@@ -323,7 +326,7 @@ Markdown(processing_counts(provenance, style).rename(columns=label).rename_axis(
 
 ### Contributed dataset of formulas
 
-Our final dataset is small and curated with reasonable class representation. We would encourage further development of this dataset and be interested in the results.
+Our final dataset is small and curated with reasonable class representation (although slight bias towards New York style as show in @tbl-style-counts). We would encourage further development of this dataset and be interested in the results.
 
 ```{python}
 #| label: tbl-style-counts
@@ -342,7 +345,7 @@ Markdown(
 
 While the dataset is smaller than most machine learning tasks would require, we emphasize that the goal of this data is to provide a well labeled, curated, and high quality corpus of formulations. Using this corpus, we can define reasonable centroids in formulation space for each style class, which can be compared against other formulas. 
 
-The dataset is also a novel contribution - we have not discovered any similar kind of data that attempts to build a standardized representation of pizza dough formulas (baker's percentages aside) upon which analysis can be conducted. We propose that the dataset could be further developed and curated, adding additional styles, formulas, and other features of interest.
+The dataset is also a novel contribution - we have not discovered any similar kind of data that attempts to build a standardized representation of pizza dough formulas (baker's percentages aside) upon  which analysis can be conducted. We propose that the dataset could be further developed and curated, adding additional styles, formulas, and other features of interest.
 
 
 ### Distinguishing Data Points
@@ -353,7 +356,7 @@ Our experts appear to agree that fat and sugar have no place in a Neapolitan dou
 
 Sicilian has a very high hydration ratio - typically 70% of water to flour for this style. It also is more common to see fats added, with a median content of 2.5%, but a relatively wide IQR - some recipes even call for no fat.
 
-We can see that New York style sits almost in between and is less distinguished than the other two styles. Sugar appears to be a common additive, likely both as a food for the yeast culture as well as to promote browning.
+Considering @fig-features, we can see that New York style sits almost in between and is less distinguished than the other two styles. Sugar appears to be a common additive, likely both as a food for the yeast culture as well as to promote browning.
 
 
 ```{python}
@@ -366,7 +369,7 @@ viz.feature_distributions(recipes);
 
 The differences between styles are arguably more clear from the type of ingredients used. Immediately, we can see that Neapolitan almost exclusively favors finely milled "double zero" flours, which have lower protein content, while New York favors the widely available bread flour and commercially sourced high-gluten flours, both with higher protein. 
 
-Instant yeast dominates its category, likely due to the stability, predictability, and convenience. Neapolitan recipes do allow for a fresh yeast, but not as often. As noted before, Neapolitan is the only style that consistently does not require fat.
+Instant yeast dominates its category, likely due to the stability, predictability, and convenience. Neapolitan recipes do allow for a fresh yeast, but not as often. As noted before, Neapolitan is the only style that consistently does not require fat, as can be seen in @fig-types.
 
 ```{python}
 #| label: fig-types
@@ -424,6 +427,8 @@ $$
 d = 5 + \sum_{i \in \mathcal{K}} \big(\lvert\mathcal{T}_i\rvert - 1\big)
 $$ {#eq-features}
 
+@tbl-tbl-feature-vector shows a sample recipe converted into this feature vector form.
+
 ```{python}
 #| label: tbl-feature-vector
 #| tbl-cap: "Feature vector of the worked-example recipe neapolitan_001"
@@ -450,7 +455,7 @@ $$
 \mathbf{c}_s = \frac{1}{\lvert\mathcal{D}_s\rvert} \sum_{r \in \mathcal{D}_s} \mathbf{x}^{(r)}, \qquad s \in \mathcal{S}
 $$ {#eq-centroid}
 
-Note that this does not give us a realistic formula as the values are scaled representations. Instead, this provides a baseline centroid for each style to further compare against. The below matrix shows the general z score for each ingredient, for each style - note the -0.71 in "fat" for Neapolitan, consistent to our observations earlier.
+Note that this does not give us a realistic formula as the values are scaled representations. Instead, this provides a baseline centroid for each style to further compare against. @fig-centroids shows the general z score for each ingredient, for each style - note the -0.71 in "fat" for Neapolitan, consistent to our observations earlier.
 
 ```{python}
 #| label: fig-centroids
@@ -474,32 +479,7 @@ $$
 a_s(\mathbf{x}) = \frac{\exp\big(-\delta_s(\mathbf{x})\big)}{\sum_{s' \in \mathcal{S}} \exp\big(-\delta_{s'}(\mathbf{x})\big)}
 $$ {#eq-affinity}
 
-We use both affinity and distance as key measures. Given a recipe, affinity measures the balance of that recipe between the three centroids. This does not describe how typical of that style the recipe is; a formula could be 100% Neapolitan, but extremely far from the actual centroid. Distance then measures how close a formula is to the centroid, or how typical it is of a particular style. 
-
-```{python}
-#| label: tbl-affinity-examples
-#| tbl-cap: "Centroid distances and affinities for three illustrative recipes"
-# TABLE: distances (@eq-distance) and affinities (@eq-affinity) for a few illustrative recipes:
-# a clearly typed one, a misclassified one (neapolitan_001 -> Sicilian), and one far from
-# every centroid but with a confident affinity (new_york_002). Illustrates the paragraph above.
-nearest = predict(pipe, recipes)
-clearly_typed = own_dist[nearest == style].idxmin()  # correctly placed and closest to its own centroid
-examples = [clearly_typed, "neapolitan_001", "new_york_002"]
-Markdown(
-    pd.concat(
-        [
-            style.rename("Label").map(label),
-            nearest.rename("Nearest").map(label),
-            dist.rename(columns=lambda s: rf"$\delta$ {label(s)}"),
-            affinity(pipe, recipes).rename(columns=lambda s: rf"$a$ {label(s)}"),
-        ],
-        axis=1,
-    )
-    .loc[examples]
-    .rename_axis("Recipe")
-    .to_markdown(floatfmt=".2f")
-)
-```
+We use both affinity and distance as key measures. Given a recipe, affinity measures the balance of that recipe between the three centroids. This does not describe how typical of that style the recipe is; a formula could be 100% Neapolitan, but extremely far from the actual centroid. Distance then measures how close a formula is to the centroid, or how typical it is of a particular style. See @fig-own-distance on how our corpus is distributed about its labeled centroid.
 
 ```{python}
 #| label: fig-own-distance
@@ -511,7 +491,7 @@ viz.strip_box(ax, {str(s): own_dist[style == s] for s in STYLES})
 ax.set_xlabel(r"Distance to own style centroid $\delta_s(\mathbf{x})$");
 ```
 
-The affinity scores, distances, and centroids are heavily reliant on the labeling in our expert corpus. This serves as a baseline, but we will proceed to apply machine learning models to validate the labels. To help make this concrete, below is a two dimensional view of what these centroids might look like when feature space dimensionality is reduced to the first two principal components.
+The affinity scores, distances, and centroids are heavily reliant on the labeling in our expert corpus. This serves as a baseline, but we will proceed to apply machine learning models to validate the labels. To help make this concrete, @fig-pca shows a two dimensional view of what these centroids might look like when feature space dimensionality is reduced to the first two principal components.
 
 ```{python}
 #| label: fig-pca
@@ -531,8 +511,7 @@ viz.style_scatter(coords, style, centers);
 
 We trained several classification models on the data to validate the expert labels. We are interested to understand if our expert corpus agrees with itself and the corresponding labels sufficiently, and if there is learnable signal in the data to differentiate between styles. Again we must be clear that these results are based on a small sample set, and the predictive outputs will have wide standard errors. 
 
-We evaluate the classifications of the models and compare to both our affinity scores as well as any clear disagreement on expert labels, indicating an outlier. We use cross validation to reduce the effect of biased sample error for all models and report performance in terms of F1 score. We have included both the affinity score majority and class majority as baselines.
-
+We evaluate the classifications of the models and compare to both our affinity scores as well as any clear disagreement on expert labels, indicating an outlier. We use cross validation to reduce the effect of biased sample error for all models and report performance in terms of F1 score. We have included both the affinity score majority and class majority as baselines. See @tbl-cv-results for details.
 
 
 
@@ -565,7 +544,7 @@ Our models do outperform both class majority base rates as well as the affinity 
 
 Each model was trained over 20 repeats on five stratified folds to mitigate any single or cluster of recipes from overly influencing any one model. While small-n CV estimates can be optimistic when fitting is done outside training folds we avoid this entirely as there is no feature selection or tuning done outside of the cross validation loop, thus avoiding the bias and leakage simultaneously (see @vabalas2019validation and @kapoor2023leakage). We report in terms of the standard deviation over repeats, as the naive standard deviation over folds underestimates the variance of cross-validation estimates as recommended by @bengio2004variance.
 
-In our testing, all models agreed amongst themselves about 54.9% of the corpus, and with the experts as well about 49%. SVM, Random Forest, and Logistic Regression demonstrated the best performance, with Random Forest the most accurate.
+In our testing, all models agreed amongst themselves about 54.9% of the corpus, and with the experts as well about 49%. SVM, Random Forest, and Logistic Regression demonstrated the best performance, with Random Forest the most accurate. Confusion matrices for each model are shown in @fig-confusion.
 
 ```{python}
 #| label: fig-confusion
@@ -612,7 +591,7 @@ As described in our motivations, many formula authors have a specific style or o
 
 To address this, we introduce an optimization algorithm that attempts to fine-tune a formulation, given a starting formulation and target style, by minimizing the distance between input formulation and a point in formula space (e.g. a style centroid). We recognize that a blend of two styles may be desirable, so we generalize the target to any point in the feature space, instead of a specific style centroid.
 
-
+### Approach
 
 In developing this algorithm, we have accommodated two additional points we believe to be important to a pizzaiolo, as well as an assumption.
 
@@ -620,6 +599,7 @@ Firstly, a user has a specific environment which is difficult to comprehensively
 
 Secondly, users may wish to retain some ingredients that are not present in a typical style. As an example, many home cooks will not have access to commercial flours commonly used in New York style pizza. Restaurants may advertise their use of local ingredients, including a flour with a specific protein content. A bakery with an organic live yeast culture may not want to substitute with commercially produced instant yeast. Thus, the algorithm is also penalized for substituting or removing ingredients entirely, although we have made this optional in the code as this can be overly punishing for simple additions like sugar or fat (see @ustun2019recourse for more on type-swap penalties).
 
+### Loss Values
 
 We experimented with different loss values of adding ingredients, which we will call $\lambda$, and found that for our corpus, the largest gain in centroid distance from adding an ingredient was only ever 2.7 units. Previous iterations made adding any amount of sugar or oil, arguably key ingredients for some styles, very punishing. This version worked well for Neapolitan, the leanest style, but did not perform well for the other two styles. 
 
@@ -664,6 +644,8 @@ r^{*} = \operatorname*{arg\,min}_{r'} \Big[ \underbrace{\lambda_{\text{target}} 
 \quad \text{subject to} \quad \ell_i \le p'_i \le u_i, \quad \mathcal{E}(r') \setminus \mathcal{E}(r) \subseteq \mathcal{E}_{+}
 $$ {#eq-optimization}
 
+### Application
+
 This approach allows the target to be any point in feature space, the main implication being that a pizzaiolo could specify some blend of styles and adjust some recipe towards some point between their centroids. 
 
 We demonstrate this movement again in the first two principal component space to make concrete. @fig-adjust-pca shows an adjustment of one recipe to another.
@@ -706,6 +688,8 @@ As one might expect, with no ingredient change limitations, it is simple to adju
 However, we do not expect most users to look to target an exact style centroid, but rather to adjust a recipe directionally towards a style or blend of styles. A user with a Neapolitan formula they enjoy may want to adjust towards New York style to accommodate a baking environment with a lower maximum oven temperature. In this scenario, it makes sense to move some distance towards New York style, but not all the way to the centroid; a 60 / 40 blend, as an example. The algorithm allows this, and this is considered one of the main use cases of the accompanying application.
 
 Of course in practical terms, these are theoretical, untested formula that would require experts to mix, ferment, shape, bake, and classify to be of real use. As these adjusted recipes are within the same statistical ranges as similar recipes of their target class, we are optimistic that they will produce good results, and would be interested to see curious readers experimenting with these doughs.
+
+### Recipe Adjustment Evaluation
 
 To evaluate the adjustment quantitatively, we adjusted every real recipe of the other two styles toward each target style, 80 adjustments in total (@tbl-adjust-eval). Before adjustment, only 9–14% of these recipes were already nearest the target centroid; after adjustment, all of them were. Because the adjuster explicitly minimizes distance to the target centroid, this result is expected by construction, so we also passed each adjusted recipe to independent classifiers fit out of fold. These agreed with the target style for 97–100% of adjustments toward Neapolitan and Sicilian, and 78–100% toward New York, with the random forest the least convinced. Distance to the target centroid fell from roughly 3.0 to between 0.9 and 1.4. The adjusted recipes also sit no farther from their nearest real recipe of the target style (1.0–1.8) than real recipes of that style sit from each other (1.6–2.2). This suggests the adjuster moves formulas into the region occupied by real recipes rather than to unrealistic points between them. The changes reflect each style's profile: adjusting toward Neapolitan removed about one enrichment and swapped about one ingredient type on average, with no additions, while adjusting toward New York added an average of 1.3 enrichments and removed none.
 
@@ -817,12 +801,9 @@ Markdown(
 
 ## Conclusion
 
-We set out to explore whether pizza dough formulations, expressed as baker's percentages and ingredient types, carry enough information to indicate a particular style in the absence of other recipe parameters. Our results suggest they do, though with clear limits. Using a small expert-curated corpus of 40 formulas, our centroid affinity baseline placed 31 of 40 recipes (78%) nearest to the centroid of their own labeled style, and reached a held-out accuracy of 0.67 under repeated cross-validation. This is well above the majority-class baseline of 0.43, and comparable to the supervised models we trained, the best of which (a random forest) reached 0.83. A simple distance to a style centroid performs adequately compared to more sophisticated models, indicating that while much of the signal is in the formula itself, more sophisticated models can capture the interaction effects. These results are reported in terms of the expert labels, so we do find a general consensus and alignment. As such, we believe the centroids are specific enough to serve as useful targets, and our optimization framework offers a means for a home or commercial baker to move an existing formula towards a target style while preserving their own ingredients and environment. We stress again that these results come from a small sample and should be read as a pilot study; a larger and more varied corpus would be needed to confirm them, and we would encourage its further development.
+We set out to explore whether pizza dough formulations, expressed as baker's percentages and ingredient types, carry enough information to indicate a particular style in the absence of other recipe parameters. Our results suggest they do, though with clear limits. Using a small expert-curated corpus of 40 formulas, our centroid affinity baseline placed 31 of 40 recipes (78%) nearest to the centroid of their own labeled style, and reached a held-out accuracy of 0.67 under repeated cross-validation. This is well above the majority-class baseline of 0.43, and comparable to the supervised models we trained, the best of which (a random forest) reached 0.83. 
 
-## Resources {.appendix}
-
-The code and dataset can be found at: <github link>
-The application can be found at: <streamlit link>
+A simple distance to a style centroid performs adequately compared to more sophisticated models, indicating that while much of the signal is in the formula itself, more sophisticated models can capture the interaction effects. These results are reported in terms of the expert labels, so we do find a general consensus and alignment. As such, we believe the centroids are specific enough to serve as useful targets, and our optimization framework offers a means for a home or commercial baker to move an existing formula towards a target style while preserving their own ingredients and environment. We stress again that these results come from a small sample and should be read as a pilot study; a larger and more varied corpus would be needed to confirm them, and we would encourage its further development.
 
 ## Notation {.appendix}
 
