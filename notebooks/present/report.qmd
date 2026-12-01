@@ -113,7 +113,7 @@ def profile_table(s: Style) -> Markdown:
 
 ## Abstract
 
-
+We explore the application of statistical analysis and machine learning to the classification and optimization of pizza dough recipes. The study contributes a small dataset of expert-curated pizza dough recipes which are labeled as belonging to New York, Sicillian, and Neapolitan styles. We use this dataset to create style affinity centroids, and compare to supervised learning model results to both validate the expert labels and classify recipes by styles. We introduce a constrained optimization alogrithm which allows moving a pizza dough formula towards a particular style, while minimally adjusting the recipe itself. We find the centroids are specific enough to serve as useful targets, and our parameterized optimization algorithm offers a practical and adjustable way to develop new formula for a wide audience.
 
 ## Motivation
 
@@ -803,7 +803,11 @@ Markdown(
 
 We set out to explore whether pizza dough formulations, expressed as baker's percentages and ingredient types, carry enough information to indicate a particular style in the absence of other recipe parameters. Our results suggest they do, though with clear limits. Using a small expert-curated corpus of 40 formulas, our centroid affinity baseline placed 31 of 40 recipes (78%) nearest to the centroid of their own labeled style, and reached a held-out accuracy of 0.67 under repeated cross-validation. This is well above the majority-class baseline of 0.43, and comparable to the supervised models we trained, the best of which (a random forest) reached 0.83. 
 
-A simple distance to a style centroid performs adequately compared to more sophisticated models, indicating that while much of the signal is in the formula itself, more sophisticated models can capture the interaction effects. These results are reported in terms of the expert labels, so we do find a general consensus and alignment. As such, we believe the centroids are specific enough to serve as useful targets, and our optimization framework offers a means for a home or commercial baker to move an existing formula towards a target style while preserving their own ingredients and environment. We stress again that these results come from a small sample and should be read as a pilot study; a larger and more varied corpus would be needed to confirm them, and we would encourage its further development.
+A simple distance to a style centroid performs adequately compared to more sophisticated models, indicating that while much of the signal is in the formula itself, more sophisticated models can capture the interaction effects. These results are reported in terms of the expert labels, so we do find a general consensus and alignment. 
+
+Our optimization framework can be parameterized to allow for different levels of constraint, and supervised classification models recognize and agree with the target style of the adjusted formula.
+
+As such, we believe the style centroids provide a reasonable point from which our optimization framework can offer a means for a home or commercial baker to move an existing formula towards a target style while preserving their own ingredients and environment. We stress again that these results come from a small sample and should be read as a pilot study; a larger and more varied corpus would be needed to confirm them, and we would encourage its further development.
 
 ## Notation {.appendix}
 
