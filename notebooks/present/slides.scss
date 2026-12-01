@@ -1,0 +1,48 @@
+/*-- scss:defaults --*/
+
+// Minimal, professional palette. Change these to restyle the whole deck.
+$body-bg: #ffffff;
+$body-color: #1f2328;
+$link-color: #2a78d6;
+$presentation-heading-color: #1f2328;
+$presentation-heading-font-weight: 600;
+$presentation-font-size-root: 34px;
+$presentation-h2-font-size: 1.5em;
+$presentation-h3-font-size: 1.15em;
+$font-family-sans-serif: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+
+/*-- scss:rules --*/
+
+// Thin accent rule under each slide title
+.reveal h2 {
+  padding-bottom: 0.2em;
+  border-bottom: 2px solid #2a78d6;
+  margin-bottom: 0.6em;
+}
+
+// Title slide
+.reveal .quarto-title-block .title {
+  font-size: 1.6em;
+}
+.reveal .quarto-title-block .subtitle {
+  color: #59636e;
+}
+
+// Muted text helper: wrap with [text]{.muted}
+.reveal .muted {
+  color: #59636e;
+}
+
+// Compact tables
+.reveal table {
+  font-size: 0.6em;
+}
+.reveal table th,
+.reveal table td {
+  padding: 0.25em 0.6em;
+}
+
+// Section divider slides (level-1 headings)
+.reveal .slide.level1 h1 {
+  color: #2a78d6;
+}

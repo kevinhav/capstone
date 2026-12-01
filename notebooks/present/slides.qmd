@@ -1,0 +1,397 @@
+---
+title: "From Flour to Framework"
+subtitle: "Statistical Analysis, Classification, and Optimization of Pizza Dough"
+author: "Kevin Havis"
+format:
+  revealjs:
+    theme: [default, slides.scss]
+    slide-number: true
+    hash-type: number
+    transition: none
+    fig-format: svg
+    fig-align: center
+    embed-resources: false
+    preview-links: auto
+execute:
+  echo: false
+  warning: false
+jupyter: python3
+---
+
+```{python}
+#| label: setup
+# Same setup as report.qmd, trimmed to what the slides use.
+import matplotlib.pyplot as plt
+import pandas as pd
+from IPython.display import Markdown
+from sklearn.decomposition import PCA
+
+from capstone import visualizations as viz
+from capstone.config import FEATURES, STYLES, Col, CVConfig, Style, label
+from capstone.data import TOTAL, ingredient_table, load_provenance, load_recipes
+from capstone.features import transform
+from capstone.models import (
+    BASELINE,
+    COMPARED,
+    MAJORITY,
+    adjust_many,
+    build_search_space,
+    centroids,
+    cross_validate,
+    distances,
+    load_or_fit_centroids,
+    make_cv,
+    make_models,
+    model_order,
+    summarize,
+    target_distance,
+)
+from capstone.utilities import setup_logging
+
+setup_logging("WARNING")
+viz.set_theme()
+
+recipes = load_recipes()
+provenance = load_provenance()
+style = recipes[Col.style]
+pipe = load_or_fit_centroids(recipes)
+dist = distances(pipe, recipes)
+own_dist = dist.apply(lambda row: row[style[row.name]], axis=1)
+
+WORKED_EXAMPLE = "neapolitan_001"
+```
+
+# Motivation
+
+## Can a recipe predict the result?
+
+- ML is common in commercial food: shelf life, cost, sales
+- Home cooks and independent restaurants work in less controlled, more creative settings
+- The shared artifact across all of them: **the recipe**
+- Prior work is ingredient-focused
+  - Flavor-compound networks across cuisines (Ahn et al., 2011)
+  - Cuisine classification from ingredient presence (Su et al., 2014)
+
+## Why baking, and why pizza?
+
+- Few ingredients: often just flour, water, salt, yeast
+- **Baker's percentages** give a standard, scale-free representation
+- Ratios matter: baking chemistry is sensitive to balance
+- Academically under-explored (Covino et al., 2023)
+- No labeled, structured corpus exists → a **pilot study**
+
+## Market interest
+
+:::: {.columns}
+::: {.column width="40%"}
+- Gozney turnover: £12.9M (FY21) → £60.7M (FY24)
+- Ooni: ~$200M revenue at peak
+- 4 of the top 15 rising US dough queries are **Neapolitan**
+- 91% of restaurants report rising food costs
+:::
+::: {.column width="60%"}
+![](../../figures/pizza_dough_rising_queries_light.svg)
+:::
+::::
+
+## Who this serves
+
+- **Home cooks**: consistency in an uncontrolled environment
+- **Restaurants**: product development and cheaper experimentation
+  - e.g. a Neapolitan pizzeria adding a New York offering with its own local flour
+- Any formula developer who iterates by trial and error
+
+## Research questions
+
+1. Do dough formulas alone (no process details) carry enough signal to tell **Neapolitan**, **New York**, and **Sicilian** apart?
+2. Can that signal move an existing formula toward a target style, or blend, while **changing as little as possible**?
+
+. . .
+
+**Contributions**
+
+- A curated dataset of 40 expert formulas
+- Centroid affinity scoring
+- A constrained adjustment method
+
+# Dough Formulas
+
+## Formulas as vectors
+
+- Each ingredient expressed relative to flour:
+
+$$
+p_i = 100 \cdot \frac{m_i}{m_{\text{flour}}}
+$$
+
+- A recipe is its ratios plus its ingredient types:
+
+$$
+r = \big(\mathbf{p},\ t_{\text{flour}},\ t_{\text{yeast}},\ t_{\text{fat}},\ t_{\text{sugar}}\big)
+$$
+
+- Fat and sugar are optional enrichments: $p_i = 0 \iff t_i = \text{none}$
+- Out of scope: fermentation, shaping, baking
+
+## Worked example
+
+```{python}
+#| label: tbl-worked-example
+Markdown(
+    ingredient_table(recipes.loc[WORKED_EXAMPLE], provenance.loc[WORKED_EXAMPLE, Col.mapping])
+    .assign(Type=lambda t: t["Type"].map(lambda v: label(v) if v else ""))
+    .rename(index=label)
+    .rename_axis("Ingredient")
+    .to_markdown(floatfmt=".2f")
+)
+```
+
+# Pizza Styles
+
+## Three styles
+
+:::: {.columns}
+::: {.column width="33%"}
+### Neapolitan
+
+- Naples; AVPN-defined
+- Soft, unenriched dough
+- Very hot wood-fired oven
+- Double zero flour
+:::
+::: {.column width="33%"}
+### New York
+
+- Large, thin, sold by the slice
+- Commercial ovens and ingredients
+- Bread / high-gluten flour
+- Often adds sugar and oil
+:::
+::: {.column width="33%"}
+### Sicilian
+
+- Thick, bready, focaccia-like
+- Baked in a pan
+- High hydration
+- Stand-in for Detroit, Grandma, Roman
+:::
+::::
+
+# Dataset
+
+## Sourcing expert formulas
+
+:::: {.columns}
+::: {.column width="55%"}
+- No labeled corpus exists, so we built one
+- Expert criteria:
+  - Official brand sites (Gozney, Ooni, King Arthur)
+  - Recognized authors (López-Alt, Young, Forkish)
+  - Acclaimed community posts (pizzamaking.com)
+  - Restaurateurs publishing baker's percentages
+- Converted volumes, preferments, and flour blends to a common schema
+:::
+::: {.column width="45%"}
+```{python}
+#| label: tbl-style-counts
+counts = style.value_counts().reindex(STYLES)
+Markdown(
+    pd.concat([counts, pd.Series({TOTAL: counts.sum()})])
+    .rename(index=label)
+    .rename_axis("Style")
+    .to_frame("Recipes")
+    .to_markdown()
+)
+```
+:::
+::::
+
+## Baker's percentages by style
+
+```{python}
+#| label: fig-features
+#| out-width: 100%
+viz.feature_distributions(recipes);
+```
+
+- Neapolitan: no fat or sugar, more salt · Sicilian: highest hydration · New York: in between
+
+## Ingredient types by style
+
+```{python}
+#| label: fig-types
+#| out-width: 100%
+viz.category_shares(recipes);
+```
+
+- Neapolitan → double zero flour · New York → bread and high-gluten · Instant yeast dominates
+
+# Method
+
+## Feature space
+
+- **Scaling**: standardize each ratio so water does not dominate
+
+$$
+z_i = \frac{p_i - \mu_i}{\sigma_i}
+$$
+
+- **Types**: one-hot encode flour, yeast, fat, sugar; `unknown` → corpus shares
+- **Feature vector**: $\mathbf{x} = \phi(r) \in \mathbb{R}^d$, with $d = 20$
+
+## Centroid affinity scoring
+
+- Style centroid = mean feature vector of that style
+
+$$
+\mathbf{c}_s = \frac{1}{\lvert\mathcal{D}_s\rvert} \sum_{r \in \mathcal{D}_s} \mathbf{x}^{(r)}
+\qquad
+a_s(\mathbf{x}) = \frac{\exp\big(-\delta_s(\mathbf{x})\big)}{\sum_{s' \in \mathcal{S}} \exp\big(-\delta_{s'}(\mathbf{x})\big)}
+$$
+
+- **Distance** $\delta_s$: how typical a formula is of a style
+- **Affinity** $a_s$: the balance between styles; nearest centroid = predicted style
+
+## Style centroids
+
+```{python}
+#| label: fig-centroids
+#| out-width: 90%
+viz.centroid_heatmap(pipe);
+```
+
+- Each cell is a centroid coordinate in standard deviations from the corpus mean
+
+## Styles in feature space
+
+```{python}
+#| label: fig-pca
+#| out-width: 70%
+Z = transform(pipe, recipes)
+pca = PCA(2).fit(Z)
+pc = [f"PC{i + 1} ({v:.0%})" for i, v in enumerate(pca.explained_variance_ratio_)]
+coords = pd.DataFrame(pca.transform(Z), index=Z.index, columns=pc)
+centers = pd.DataFrame(pca.transform(centroids(pipe)), index=centroids(pipe).index, columns=pc)
+viz.style_scatter(coords, style, centers);
+```
+
+# Classification
+
+## Do the expert labels hold up?
+
+:::: {.columns}
+::: {.column width="45%"}
+- 5-fold stratified CV, 20 repeats
+- No tuning outside the CV loop
+- Report SD over repeat means
+- Affinity baseline well above majority class
+- Random forest most accurate
+:::
+::: {.column width="55%"}
+```{python}
+#| label: tbl-cv-results
+cv_config = CVConfig()
+cv_result = cross_validate(make_models(include=[MAJORITY, *COMPARED]), recipes[FEATURES], style, make_cv(cv_config))
+cv_summary = summarize(cv_result.folds, ("accuracy", "macro_f1"))
+Markdown(
+    pd.DataFrame({
+        name: cv_summary[metric]["mean"].map("{:.2f}".format)
+        + " ± " + cv_summary[metric]["repeat_std"].map("{:.2f}".format)
+        for metric, name in {"accuracy": "Accuracy", "macro_f1": "Macro F1"}.items()
+    })
+    .rename_axis("Model")
+    .to_markdown(disable_numparse=True)
+)
+```
+:::
+::::
+
+## Where models get confused
+
+```{python}
+#| label: fig-confusion
+#| out-width: 100%
+best = [m for m in model_order(cv_result.folds) if m not in (BASELINE, MAJORITY)][:2]
+viz.confusion_matrices({
+    m: viz.confusion_frame(p["true"], p["pred"])
+    for m, p in cv_result.preds.groupby("model", sort=False) if m in (BASELINE, *best)
+});
+```
+
+- New York sits between the other two and is confused most often
+- Outliers: a fat- and sugar-free New York, a semolina-blend Sicilian
+
+# Optimizing Toward a Style
+
+## Design goals
+
+- Start from the baker's **own** formula: it encodes their environment
+- Move toward a target style **minimally**
+- Respect ingredient constraints: local flour, own starter culture
+- Target can be any **blend** of styles
+
+$$
+\tilde{\mathbf{c}} = \sum_{s \in \mathcal{S}} \omega_s \mathbf{c}_s
+$$
+
+## The objective
+
+$$
+r^{*} = \operatorname*{arg\,min}_{r'} \Big[ \underbrace{\lambda_{\text{target}} \lVert \mathbf{x}' - \tilde{\mathbf{c}} \rVert^2}_{\text{distance to target}} + \underbrace{C(r' ; r)}_{\text{cost of change}} \Big]
+$$
+
+$$
+C(r' ; r) = \lambda_{\text{ratio}} \Delta_{\text{ratio}} + \lambda_{\text{type}} n_{\text{type}} + \lambda_{\text{remove}} n_{\text{remove}} + \lambda_{\text{add}} n_{\text{add}}
+$$
+
+- Ratios bounded by what the corpus has observed
+- Additions priced from zero, so small enrichments are not over-penalized
+
+## Adjusting toward Neapolitan
+
+```{python}
+#| label: fig-adjust-pca
+#| out-width: 70%
+space = build_search_space(pipe, recipes)
+adjusted, adjust_info = adjust_many(recipes, Style.neapolitan, space)
+farthest = target_distance(pipe, recipes, Style.neapolitan).groupby(style).idxmax().reindex(STYLES).to_list()
+adjusted_coords = pd.DataFrame(pca.transform(transform(pipe, adjusted.loc[farthest])), index=farthest, columns=pc)
+fig = viz.style_scatter(coords, style, centers, alpha=0.3)
+viz.adjustment_arrows(fig.axes[0], coords.loc[farthest], adjusted_coords, style);
+```
+
+## Does the adjustment work?
+
+- 80 adjustments: every recipe toward each other style
+- Nearest-centroid match: 9–14% before → 100% after (by construction)
+- Independent classifiers agree: 97–100% (Neapolitan, Sicilian), 78–100% (New York)
+- Distance to target: ~3.0 → 0.9–1.4
+- Adjusted recipes land **among real recipes**, not between them
+
+## Sensitivity
+
+- Neapolitan reachable under every weight setting
+- Enriched styles depend on additions
+  - No additions: New York 30%, Sicilian 48% success
+- Type weight $\gamma$ trades convincingness against preserving ingredients
+  - Kept $\gamma = 1$ to avoid tuning on the full corpus
+
+# Conclusion
+
+## Takeaways
+
+- Formulas alone carry real style signal
+  - Affinity baseline 0.67 vs. majority 0.43; random forest 0.83
+- A simple centroid is a competitive, interpretable target
+- Constrained adjustment moves a formula toward a style while keeping the baker's ingredients
+
+## Limitations and next steps
+
+- Small pilot corpus (n = 40): wide uncertainty
+- Process variables (fermentation, shaping, baking) not encoded
+- Adjusted formulas are untested in a real kitchen
+- Next: grow the dataset, add styles, bake and evaluate the adjusted doughs
+
+## Thank you {.center}
+
+Questions?
