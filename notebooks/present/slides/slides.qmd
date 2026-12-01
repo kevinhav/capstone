@@ -90,7 +90,7 @@ WORKED_EXAMPLE = "neapolitan_001"
 - 91% of restaurants report rising food costs
 :::
 ::: {.column width="60%"}
-![](../../figures/pizza_dough_rising_queries_light.svg)
+![](figures/pizza_dough_rising_queries_light.svg)
 :::
 ::::
 
