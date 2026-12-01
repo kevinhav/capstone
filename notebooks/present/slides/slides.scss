@@ -42,7 +42,60 @@ $font-family-sans-serif: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif
   padding: 0.25em 0.6em;
 }
 
+// Image placeholder box: ::: {.placeholder} Image: ... :::  (add .tall for a bigger box)
+.reveal .placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 160px;
+  margin: 0.3em 0 0.6em;
+  border: 2px dashed #b9c0c8;
+  border-radius: 6px;
+  color: #59636e;
+  font-size: 0.6em;
+  text-align: center;
+}
+.reveal .placeholder.tall {
+  height: 380px;
+}
+
 // Section divider slides (level-1 headings)
 .reveal .slide.level1 h1 {
   color: #2a78d6;
+}
+
+// Style photos: same size regardless of source aspect ratio
+.reveal img.style-img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 6px;
+  margin: 0.2em 0 0.4em;
+}
+
+// Image attribution line
+.reveal .credit {
+  position: absolute;
+  bottom: -1.5em;
+  font-size: 0.4em;
+  color: #59636e;
+}
+
+// App screenshot: thin border so the white UI separates from the slide
+.reveal img.screenshot {
+  width: 100%;
+  border: 1px solid #d0d7de;
+  border-radius: 6px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+// Call-to-action link on the app slide
+.reveal a.app-link {
+  display: inline-block;
+  margin-top: 0.6em;
+  padding: 0.25em 0.7em;
+  border: 2px solid #2a78d6;
+  border-radius: 6px;
+  font-size: 0.8em;
+  font-weight: 600;
 }

@@ -35,7 +35,7 @@
       vertical-align: middle;
     }
   </style>
-  <link rel="stylesheet" href="slides_files/libs/revealjs/dist/theme/quarto-5fe438d5252476cff4e9474e2d278a4d.css">
+  <link rel="stylesheet" href="slides_files/libs/revealjs/dist/theme/quarto-01092155e4dc145cbb39083981646b32.css">
   <link href="slides_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="slides_files/libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="slides_files/libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -151,102 +151,262 @@ Kevin Havis
 
 </section>
 <section class="slide level2">
-<h2>Can a recipe predict the result?</h2>
+<h2>Ever been disappointed by a recipe?</h2>
 <ul>
-<li>ML is common in commercial food: shelf life, cost, sales</li>
-<li>Home cooks and independent restaurants work in less controlled, more creative settings</li>
-<li>The shared artifact across all of them: <strong>the recipe</strong></li>
-<li>Prior work is ingredient-focused
-<ul>
-<li>Flavor-compound networks across cuisines (Ahn et al., 2011)</li>
-<li>Cuisine classification from ingredient presence (Su et al., 2014)</li>
-</ul></li>
+<li>Measurements were a little off</li>
+<li>Your oven runs hotter (or cooler) than the author’s</li>
+<li>The recipe was never well tested, or not well written</li>
 </ul>
+<aside class="notes">
+<ul>
+<li>Have you ever followed a recipe and been disappointed in the results?</li>
+<li>Many variables at play; maybe your measurements were off, perhaps your stove or oven is hotter than the recipe author, perhaps the recipe was not well tested or written</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
 <section class="slide level2">
-<h2>Why baking, and why pizza?</h2>
+<h2>Can we improve a recipe as written?</h2>
 <ul>
-<li>Few ingredients: often just flour, water, salt, yeast</li>
-<li><strong>Baker’s percentages</strong> give a standard, scale-free representation</li>
-<li>Ratios matter: baking chemistry is sensitive to balance</li>
-<li>Academically under-explored (Covino et al., 2023)</li>
-<li>No labeled, structured corpus exists → a <strong>pilot study</strong></li>
+<li>Start from a recipe exactly as written</li>
+<li>Find a principled way to improve it</li>
+<li>Test case: <strong>pizza dough</strong></li>
 </ul>
+<aside class="notes">
+<ul>
+<li>I started this project wondering if there was a way to take a recipe as-written, and find a way to improve it</li>
+<li>I love baking and immediately thought about pizza making - it’s something I spend a lot of time researching and investigating to puruse the kinds I’ve had in New York City and other places.</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
 <section class="slide level2">
-<h2>Market interest</h2>
+<h2>Pizza at home is booming</h2>
 <div class="columns">
 <div class="column" style="width:40%;">
 <ul>
 <li>Gozney turnover: £12.9M (FY21) → £60.7M (FY24)</li>
 <li>Ooni: ~$200M revenue at peak</li>
-<li>4 of the top 15 rising US dough queries are <strong>Neapolitan</strong></li>
-<li>91% of restaurants report rising food costs</li>
+<li>4 of the top 15 rising US dough searches are <strong>Neapolitan</strong></li>
 </ul>
 </div><div class="column" style="width:60%;">
 <p><img data-src="figures/pizza_dough_rising_queries_light.svg"></p>
 </div></div>
-</section>
-<section class="slide level2">
-<h2>Who this serves</h2>
+<aside class="notes">
 <ul>
-<li><strong>Home cooks</strong>: consistency in an uncontrolled environment</li>
-<li><strong>Restaurants</strong>: product development and cheaper experimentation
-<ul>
-<li>e.g.&nbsp;a Neapolitan pizzeria adding a New York offering with its own local flour</li>
-</ul></li>
-<li>Any formula developer who iterates by trial and error</li>
+<li>Turns out I’m not alone - people seem to be very interested in making pizza at home based on Google search trends and the success of companies like Ooni and Gozney who provide specialzied equipment</li>
 </ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section></section>
+<section>
+<section class="title-slide slide level1 center">
+<h1>Research Question</h1>
+
 </section>
 <section class="slide level2">
 <h2>Research questions</h2>
 <ol type="1">
-<li>Do dough formulas alone (no process details) carry enough signal to tell <strong>Neapolitan</strong>, <strong>New York</strong>, and <strong>Sicilian</strong> apart?</li>
-<li>Can that signal move an existing formula toward a target style, or blend, while <strong>changing as little as possible</strong>?</li>
+<li>Can we take the data in a pizza dough recipe and determine <strong>what style it is</strong>?</li>
+<li>If so, can we <strong>measure and adjust</strong> a recipe to be closer to a particular result?</li>
 </ol>
-<div class="fragment">
-<p><strong>Contributions</strong></p>
+<aside class="notes">
 <ul>
-<li>A curated dataset of 40 expert formulas</li>
-<li>Centroid affinity scoring</li>
-<li>A constrained adjustment method</li>
+<li>So my research started, as all good research does, with the research question;</li>
+<li>Can we actually take the data in a pizza dough recipe and determine what style it is?</li>
+<li>If we can, then are we able to measure or adjust a recipe to be closer to a particular result?</li>
 </ul>
-</div>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section></section>
 <section>
 <section class="title-slide slide level1 center">
-<h1>Dough Formulas</h1>
+<h1>Pizza Styles</h1>
 
 </section>
 <section class="slide level2">
-<h2>Formulas as vectors</h2>
+<h2>Three popular styles</h2>
+<div class="columns">
+<div class="column" style="width:33%;">
+<h3>Neapolitan</h3>
+<p><img data-src="figures/style_neapolitan.jpg" class="style-img"></p>
 <ul>
-<li>Each ingredient expressed relative to flour:</li>
+<li>Soft, unenriched dough</li>
+<li>Very hot wood-fired oven</li>
+<li>Double zero flour</li>
+</ul>
+</div><div class="column" style="width:33%;">
+<h3>New York</h3>
+<p><img data-src="figures/style_new_york.jpg" class="style-img"></p>
+<ul>
+<li>Large, thin, by the slice</li>
+<li>Bread / high-gluten flour</li>
+<li>Often adds sugar and oil</li>
+</ul>
+</div><div class="column" style="width:33%;">
+<h3>Sicilian</h3>
+<p><img data-src="figures/style_sicilian.jpg" class="style-img"></p>
+<ul>
+<li>Thick, bready, focaccia-like</li>
+<li>High Oils</li>
+<li>High hydration</li>
+</ul>
+</div></div>
+<div class="credit">
+<p>Images from Wikipedia via Wikimedia Commons: Bex Walton (CC BY 2.0), Hungrydudes (CC BY 2.0), Rino Porrovecchio (CC BY-SA 2.0)</p>
+</div>
+<aside class="notes">
+<p>We narrowed in on the most popular styles; New York, Neapolitan, Sicillian</p>
+<ul>
+<li>Summary for each, with a picture?</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section></section>
+<section>
+<section class="title-slide slide level1 center">
+<h1>Data</h1>
+
+</section>
+<section class="slide level2">
+<h2>Building an expert corpus</h2>
+<div class="columns">
+<div class="column" style="width:55%;">
+<ul>
+<li>Food scientists, chefs, and pizza experts
+<ul>
+<li>Kenji López-Alt, Chris Young, Ken Forkish</li>
+<li>Gozney, Ooni, King Arthur</li>
+<li>Well-known pizzerias and online communities</li>
+</ul></li>
+<li>Style labels come <strong>from the experts</strong>, and we test them later</li>
+</ul>
+</div><div class="column" style="width:45%;">
+<div class="cell" data-execution_count="2">
+<div id="tbl-style-counts" class="cell quarto-float quarto-figure quarto-figure-center" data-execution_count="2">
+<figure class="quarto-float quarto-float-tbl">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl quarto-uncaptioned" id="tbl-style-counts-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;1
+</figcaption>
+<div aria-describedby="tbl-style-counts-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="25">
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Style</th>
+<th style="text-align: right;">Recipes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Neapolitan</td>
+<td style="text-align: right;">12</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">New York</td>
+<td style="text-align: right;">17</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Sicilian</td>
+<td style="text-align: right;">11</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Total</td>
+<td style="text-align: right;">40</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+</div></div>
+<aside class="notes">
+<ul>
+<li>As part of these project, I built my own by finding expert recipes by real food scientists, chefs, and pizza experts. We were able to find 40 recipes across New York Style, Sicillian, and Neapolitan styles from experts, well known pizza restaurants, and other leaders in online pizza making communities.</li>
+<li>Remember for later that these labels come from the recipes themselves, as provided by the experts - we will test that later.</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section class="slide level2">
+<h2>Baker’s percentages</h2>
+<div class="columns">
+<div class="column" style="width:45%;">
+<ul>
+<li>Every ingredient relative to the flour’s weight</li>
 </ul>
 <p><span class="math display">\[
 p_i = 100 \cdot \frac{m_i}{m_{\text{flour}}}
 \]</span></p>
 <ul>
-<li>A recipe is its ratios plus its ingredient types:</li>
+<li>Easy to scale</li>
+<li>Normalized, so recipes compare side by side</li>
 </ul>
-<p><span class="math display">\[
-r = \big(\mathbf{p},\ t_{\text{flour}},\ t_{\text{yeast}},\ t_{\text{fat}},\ t_{\text{sugar}}\big)
-\]</span></p>
-<ul>
-<li>Fat and sugar are optional enrichments: <span class="math inline">\(p_i = 0 \iff t_i = \text{none}\)</span></li>
-<li>Out of scope: fermentation, shaping, baking</li>
-</ul>
-</section>
-<section class="slide level2">
-<h2>Worked example</h2>
-<div class="cell" data-execution_count="2">
-<div id="tbl-worked-example" class="cell quarto-float quarto-figure quarto-figure-center" data-execution_count="2">
+</div><div class="column" style="width:55%;">
+<div class="cell" data-execution_count="3">
+<div id="tbl-worked-example" class="cell quarto-float quarto-figure quarto-figure-center" data-execution_count="3">
 <figure class="quarto-float quarto-float-tbl">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl quarto-uncaptioned" id="tbl-worked-example-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;1
+Table&nbsp;2
 </figcaption>
 <div aria-describedby="tbl-worked-example-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="2">
+<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="26">
 <table class="caption-top">
 <colgroup>
 <col style="width: 17%">
@@ -306,93 +466,162 @@ Table&nbsp;1
 </figure>
 </div>
 </div>
-</section></section>
-<section>
-<section class="title-slide slide level1 center">
-<h1>Pizza Styles</h1>
-
-</section>
-<section class="slide level2">
-<h2>Three styles</h2>
-<div class="columns">
-<div class="column" style="width:33%;">
-<h3>Neapolitan</h3>
-<ul>
-<li>Naples; AVPN-defined</li>
-<li>Soft, unenriched dough</li>
-<li>Very hot wood-fired oven</li>
-<li>Double zero flour</li>
-</ul>
-</div><div class="column" style="width:33%;">
-<h3>New York</h3>
-<ul>
-<li>Large, thin, sold by the slice</li>
-<li>Commercial ovens and ingredients</li>
-<li>Bread / high-gluten flour</li>
-<li>Often adds sugar and oil</li>
-</ul>
-</div><div class="column" style="width:33%;">
-<h3>Sicilian</h3>
-<ul>
-<li>Thick, bready, focaccia-like</li>
-<li>Baked in a pan</li>
-<li>High hydration</li>
-<li>Stand-in for Detroit, Grandma, Roman</li>
-</ul>
 </div></div>
+<aside class="notes">
+<ul>
+<li>The best recipes are written in baker’s percentages. Doughs are usually simple and only have a few ingredients, and baker’s percentages expresses these ingredients in terms of relative percentages to the weight of the flour, say, 100%, 65% water. This makes it simple to scale recipes, and for us, it creates nicely normalized representations of the recipes for modeling, such that these recipes can be compared side by side</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section class="slide level2">
+<h2>Baker’s percentages by style</h2>
+
+<img data-src="slides_files/figure-revealjs/fig-features-output-1.svg" id="fig-features" class="r-stretch quarto-figure-center"><p class="caption">
+Figure&nbsp;1
+</p><ul>
+<li>Neapolitan: no fat, more salt · Sicilian: highest hydration · New York: in between</li>
+</ul>
 </section></section>
 <section>
 <section class="title-slide slide level1 center">
-<h1>Dataset</h1>
+<h1>Feature Space &amp; Centroids</h1>
 
 </section>
 <section class="slide level2">
-<h2>Sourcing expert formulas</h2>
-<div class="columns">
-<div class="column" style="width:55%;">
+<h2>“Pizza space”</h2>
 <ul>
-<li>No labeled corpus exists, so we built one</li>
-<li>Expert criteria:
+<li>Standardize every recipe into one format
 <ul>
-<li>Official brand sites (Gozney, Ooni, King Arthur)</li>
-<li>Recognized authors (López-Alt, Young, Forkish)</li>
-<li>Acclaimed community posts (pizzamaking.com)</li>
-<li>Restaurateurs publishing baker’s percentages</li>
+<li>Ratios scaled: <span class="math inline">\(z_i = (p_i - \mu_i) / \sigma_i\)</span></li>
+<li>Ingredient types (flour, yeast, fat, sugar) encoded</li>
 </ul></li>
-<li>Converted volumes, preferments, and flour blends to a common schema</li>
+<li>Each recipe becomes a point <span class="math inline">\(\mathbf{x} \in \mathbb{R}^{20}\)</span></li>
+<li>Now we can <strong>measure the distance</strong> between any two recipes</li>
 </ul>
-</div><div class="column" style="width:45%;">
-<div class="cell" data-execution_count="3">
-<div id="tbl-style-counts" class="cell quarto-float quarto-figure quarto-figure-center" data-execution_count="3">
+<aside class="notes">
+<ul>
+<li>We take these recipes, convert htem into the standardized format, which gives us our feature space, or “pizza space” as I like to call it. By doing this, we can now numerically measure the distance between points in pizza space, letting us understand how far a given recipe is from another.</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section class="slide level2">
+<h2>Style neighborhoods</h2>
+
+<img data-src="slides_files/figure-revealjs/fig-pca-output-1.svg" id="fig-pca" class="r-stretch quarto-figure-center"><p class="caption">
+Figure&nbsp;2
+</p><aside class="notes">
+<ul>
+<li>Image of principle component 2d space</li>
+<li>So we take all our recipes, and based on the label provided by the recipe author, we can plot out where the Neapolitan neighborhood is, the New York neighborhood, and the sicillian.</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section class="slide level2">
+<h2>Style centroids</h2>
+<ul>
+<li>The center of each neighborhood: the average recipe of that style</li>
+</ul>
+<p><span class="math display">\[
+\mathbf{c}_s = \frac{1}{\lvert\mathcal{D}_s\rvert} \sum_{r \in \mathcal{D}_s} \mathbf{x}^{(r)}
+\]</span></p>
+<ul>
+<li>One centroid each for Neapolitan, New York, and Sicilian</li>
+</ul>
+<aside class="notes">
+<ul>
+<li>Furthermore, we can calculate the exact point between each neighborhood to find the center - we call this point the style centroid</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section class="slide level2">
+<h2>Affinity scores</h2>
+<div class="columns">
+<div class="column" style="width:50%;">
+<ul>
+<li>How alike a recipe is to each style, from its distance to each centroid</li>
+</ul>
+<p><span class="math display">\[
+a_s(\mathbf{x}) = \frac{\exp\big(-\delta_s(\mathbf{x})\big)}{\sum_{s' \in \mathcal{S}} \exp\big(-\delta_{s'}(\mathbf{x})\big)}
+\]</span></p>
+<ul>
+<li>A recipe can be a <strong>split</strong> across styles</li>
+</ul>
+</div><div class="column" style="width:50%;">
+<div class="cell" data-execution_count="6">
+<div id="tbl-affinity-examples" class="cell quarto-float quarto-figure quarto-figure-center" data-execution_count="6">
 <figure class="quarto-float quarto-float-tbl">
-<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl quarto-uncaptioned" id="tbl-style-counts-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;2
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl quarto-uncaptioned" id="tbl-affinity-examples-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;3
 </figcaption>
-<div aria-describedby="tbl-style-counts-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="3">
+<div aria-describedby="tbl-affinity-examples-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="29">
 <table class="caption-top">
 <thead>
 <tr class="header">
-<th style="text-align: left;">Style</th>
-<th style="text-align: right;">Recipes</th>
+<th style="text-align: left;">Recipe</th>
+<th style="text-align: left;">Neapolitan</th>
+<th style="text-align: left;">New York</th>
+<th style="text-align: left;">Sicilian</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;">Neapolitan</td>
-<td style="text-align: right;">12</td>
+<td style="text-align: left;">neapolitan_010</td>
+<td style="text-align: left;">76%</td>
+<td style="text-align: left;">12%</td>
+<td style="text-align: left;">12%</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">New York</td>
-<td style="text-align: right;">17</td>
+<td style="text-align: left;">new_york_006</td>
+<td style="text-align: left;">12%</td>
+<td style="text-align: left;">67%</td>
+<td style="text-align: left;">21%</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">Sicilian</td>
-<td style="text-align: right;">11</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Total</td>
-<td style="text-align: right;">40</td>
+<td style="text-align: left;">sicilian_005</td>
+<td style="text-align: left;">13%</td>
+<td style="text-align: left;">22%</td>
+<td style="text-align: left;">65%</td>
 </tr>
 </tbody>
 </table>
@@ -402,98 +631,158 @@ Table&nbsp;2
 </div>
 </div>
 </div></div>
-</section>
-<section class="slide level2">
-<h2>Baker’s percentages by style</h2>
-
-<img data-src="slides_files/figure-revealjs/fig-features-output-1.svg" id="fig-features" class="r-stretch quarto-figure-center"><p class="caption">
-Figure&nbsp;1
-</p><ul>
-<li>Neapolitan: no fat or sugar, more salt · Sicilian: highest hydration · New York: in between</li>
+<aside class="notes">
+<ul>
+<li>With all this work done, we can now calculate affinity scores, which put simply, represents the distance between any recipe and a centroid. We now have the means to describe how alike a recipe is to a particular style, and we can even do this in split percentages; a recipe can be 70% Neapolitan, 10% Sicillian, and 20% New York style</li>
 </ul>
-</section>
-<section class="slide level2">
-<h2>Ingredient types by style</h2>
-
-<img data-src="slides_files/figure-revealjs/fig-types-output-1.svg" id="fig-types" class="r-stretch quarto-figure-center"><p class="caption">
-Figure&nbsp;2
-</p><ul>
-<li>Neapolitan → double zero flour · New York → bread and high-gluten · Instant yeast dominates</li>
-</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section></section>
 <section>
 <section class="title-slide slide level1 center">
-<h1>Method</h1>
+<h1>Recipe Optimization</h1>
 
 </section>
 <section class="slide level2">
-<h2>Feature space</h2>
-<ul>
-<li><strong>Scaling</strong>: standardize each ratio so water does not dominate</li>
-</ul>
-<p><span class="math display">\[
-z_i = \frac{p_i - \mu_i}{\sigma_i}
-\]</span></p>
-<ul>
-<li><strong>Types</strong>: one-hot encode flour, yeast, fat, sugar; <code>unknown</code> → corpus shares</li>
-<li><strong>Feature vector</strong>: <span class="math inline">\(\mathbf{x} = \phi(r) \in \mathbb{R}^d\)</span>, with <span class="math inline">\(d = 20\)</span></li>
-</ul>
-</section>
-<section class="slide level2">
-<h2>Centroid affinity scoring</h2>
-<ul>
-<li>Style centroid = mean feature vector of that style</li>
-</ul>
-<p><span class="math display">\[
-\mathbf{c}_s = \frac{1}{\lvert\mathcal{D}_s\rvert} \sum_{r \in \mathcal{D}_s} \mathbf{x}^{(r)}
-\qquad
-a_s(\mathbf{x}) = \frac{\exp\big(-\delta_s(\mathbf{x})\big)}{\sum_{s' \in \mathcal{S}} \exp\big(-\delta_{s'}(\mathbf{x})\big)}
-\]</span></p>
-<ul>
-<li><strong>Distance</strong> <span class="math inline">\(\delta_s\)</span>: how typical a formula is of a style</li>
-<li><strong>Affinity</strong> <span class="math inline">\(a_s\)</span>: the balance between styles; nearest centroid = predicted style</li>
-</ul>
-</section>
-<section class="slide level2">
-<h2>Style centroids</h2>
+<h2>Moving a recipe toward a style</h2>
 
-<img data-src="slides_files/figure-revealjs/fig-centroids-output-1.svg" id="fig-centroids" class="r-stretch quarto-figure-center"><p class="caption">
+<img data-src="slides_files/figure-revealjs/fig-adjust-pca-output-1.svg" id="fig-adjust-pca" class="r-stretch quarto-figure-center"><p class="caption">
 Figure&nbsp;3
-</p><ul>
-<li>Each cell is a centroid coordinate in standard deviations from the corpus mean</li>
+</p><aside class="notes">
+<ul>
+<li>Now that we can measure a recipe, and we know how far it is from a centroid, we can move that recipe towards the centroid, translating that movement in pizza space to actual changes in the baker’s percentages.</li>
 </ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
 <section class="slide level2">
-<h2>Styles in feature space</h2>
-
-<img data-src="slides_files/figure-revealjs/fig-pca-output-1.svg" id="fig-pca" class="r-stretch quarto-figure-center"><p class="caption">
-Figure&nbsp;4
-</p></section></section>
+<h2>Blending styles</h2>
+<ul>
+<li>Most home bakers don’t want <em>exactly</em> a Neapolitan pie</li>
+<li>Customization is part of the fun</li>
+<li>Target any blend of styles:</li>
+</ul>
+<p><span class="math display">\[
+\tilde{\mathbf{c}} = \sum_{s \in \mathcal{S}} \omega_s \mathbf{c}_s
+\]</span></p>
+<ul>
+<li>e.g.&nbsp;60% Neapolitan, 40% New York</li>
+</ul>
+<aside class="notes">
+<ul>
+<li>But for many people, their ideal outcome isn’t exactly a neapolitan pie, or exactly a Sicillian. Part of the fun of making pizza at home is customization.</li>
+<li>So can we specify a blend of styles, and come up with a recipe that accomodates that blend? Turns out, yes!</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section class="slide level2">
+<h2>Constrained adjustment</h2>
+<p><span class="math display">\[
+r^{*} = \operatorname*{arg\,min}_{r'} \Big[ \underbrace{\lambda_{\text{target}} \lVert \mathbf{x}' - \tilde{\mathbf{c}} \rVert^2}_{\text{distance to target}} + \underbrace{C(r' ; r)}_{\text{cost of change}} \Big]
+\]</span></p>
+<ul>
+<li>Can move exactly to the target, or</li>
+<li>Penalize big changes:
+<ul>
+<li>Swapping flour types</li>
+<li>Adding or removing fats and sugars</li>
+<li>Replacing a sourdough starter with commercial yeast</li>
+</ul></li>
+<li>Keeps only the most impactful changes</li>
+</ul>
+<aside class="notes">
+<ul>
+<li>We do this using a specialized optimization function that gradually moves a recipe towards a point in pizza space. The function is parameterized; it can either exactly adjust a recipe to that point, or a penalty can be enabled to punish it for making large changes (swapping out flour types, adding or removing fats and sugars, repalcing your sourdough starter with commercial yeast, so on), which will balance the adjustment and only make the most impactful changes.</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section></section>
 <section>
 <section class="title-slide slide level1 center">
-<h1>Classification</h1>
+<h1>Validation</h1>
 
 </section>
 <section class="slide level2">
-<h2>Do the expert labels hold up?</h2>
-<div class="columns">
-<div class="column" style="width:45%;">
+<h2>Is it all the same signal?</h2>
+<p>Three elements that could be subjective:</p>
+<ol type="1">
+<li><strong>Expert labels</strong></li>
+<li><strong>Affinity centroids</strong> (computed from those labels)</li>
+<li><strong>Adjusted recipes</strong></li>
+</ol>
+<p>→ Test all three with classification models</p>
+<aside class="notes">
 <ul>
-<li>5-fold stratified CV, 20 repeats</li>
-<li>No tuning outside the CV loop</li>
-<li>Report SD over repeat means</li>
-<li>Affinity baseline well above majority class</li>
+<li>We have three main elements that seem somewhat subjective; the expert lables, the affinity centroids (computed from those labels), and the adjusted recipes. How can we prove that they are based in the same signal from the data?</li>
+<li>To test this, we trained and ran classification models against all of them.</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section class="slide level2">
+<h2>Expert labels hold up</h2>
+<div class="columns">
+<div class="column" style="width:40%;">
+<ul>
+<li>5-fold cross-validation, 20 repeats</li>
+<li>All models well above guessing the majority class</li>
 <li>Random forest most accurate</li>
 </ul>
-</div><div class="column" style="width:55%;">
+</div><div class="column" style="width:60%;">
 <div class="cell" data-execution_count="8">
 <div id="tbl-cv-results" class="cell quarto-float quarto-figure quarto-figure-center" data-execution_count="8">
 <figure class="quarto-float quarto-float-tbl">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl quarto-uncaptioned" id="tbl-cv-results-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;3
+Table&nbsp;4
 </figcaption>
 <div aria-describedby="tbl-cv-results-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="8">
+<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="31">
 <table class="caption-top">
 <thead>
 <tr class="header">
@@ -541,61 +830,183 @@ Table&nbsp;3
 </div>
 </div>
 </div></div>
+<aside class="notes">
+<ul>
+<li>We found that the expert labels are generally well aligned.</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
 <section class="slide level2">
-<h2>Where models get confused</h2>
+<h2>Centroids agree with the labels</h2>
 
 <img data-src="slides_files/figure-revealjs/fig-confusion-output-1.svg" id="fig-confusion" class="r-stretch quarto-figure-center"><p class="caption">
-Figure&nbsp;5
+Figure&nbsp;4
 </p><ul>
-<li>New York sits between the other two and is confused most often</li>
-<li>Outliers: a fat- and sugar-free New York, a semolina-blend Sicilian</li>
+<li>The affinity centroid baseline makes similar calls to the best models</li>
 </ul>
+<aside class="notes">
+<ul>
+<li>We also compared to the affinity centroids to make sure the centroid didn’t drift from the labeled styles</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section class="slide level2">
+<h2>Adjusted recipes land in the right neighborhood</h2>
+<ul>
+<li>Adjusted every recipe toward each other style: 80 adjustments</li>
+<li>Independent classifiers agree with the target style
+<ul>
+<li>97–100% toward Neapolitan and Sicilian</li>
+<li>78–100% toward New York</li>
+</ul></li>
+<li>Adjusted recipes sit <strong>among real recipes</strong>, not in empty space</li>
+</ul>
+<aside class="notes">
+<ul>
+<li>We then finally took each recipe in our corpus and adjusted it towards another style, passing those resulting recipes through the classifiers again to show the adjusted recipes reliably landed in the correct style neighborhood.</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section></section>
 <section>
 <section class="title-slide slide level1 center">
-<h1>Optimizing Toward a Style</h1>
+<h1>Conclusion</h1>
 
 </section>
 <section class="slide level2">
-<h2>Design goals</h2>
+<h2>What we found</h2>
 <ul>
-<li>Start from the baker’s <strong>own</strong> formula: it encodes their environment</li>
-<li>Move toward a target style <strong>minimally</strong></li>
-<li>Respect ingredient constraints: local flour, own starter culture</li>
-<li>Target can be any <strong>blend</strong> of styles</li>
+<li>Expert recipes are consistent, and dough formulas carry <strong>real style signal</strong></li>
+<li>Affinity centroids work as <strong>targets</strong> for adjusting recipes</li>
+<li>Recipes can be moved toward a target style, even when <strong>constrained</strong> to the baker’s ingredients and preferences</li>
 </ul>
-<p><span class="math display">\[
-\tilde{\mathbf{c}} = \sum_{s \in \mathcal{S}} \omega_s \mathbf{c}_s
-\]</span></p>
+<aside class="notes">
+<ul>
+<li>So we found that expert recipes are consistent and there is real signal in the pizza dough recipes that can be predictive of their culinary style</li>
+<li>We found that we can compute affinity centroids and use them as targets in adjusting recipes towards a particular outcome</li>
+<li>And we found that we can indeed “improve” a recipe towards a particular target style, even while constrained with specific ingredients or preferences that the baker may want.</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
 <section class="slide level2">
-<h2>The objective</h2>
-<p><span class="math display">\[
-r^{*} = \operatorname*{arg\,min}_{r'} \Big[ \underbrace{\lambda_{\text{target}} \lVert \mathbf{x}' - \tilde{\mathbf{c}} \rVert^2}_{\text{distance to target}} + \underbrace{C(r' ; r)}_{\text{cost of change}} \Big]
-\]</span></p>
+<h2>Try it yourself</h2>
+<div class="columns">
+<div class="column" style="width:35%;">
+<ul>
+<li>Start from a corpus recipe, or your own</li>
+<li>See its affinity scores</li>
+<li>Adjust conservatively or aggressively</li>
+<li>Get the actual measurements to bake</li>
+</ul>
+<p><a href="https://nmhkweguaiojazj8q6ufqo.streamlit.app/" class="app-link">Open the app →</a></p>
+</div><div class="column" style="width:65%;">
+<p><img data-src="figures/app_screenshot.png" class="screenshot"></p>
+</div></div>
+<aside class="notes">
+<ul>
+<li>TO make this accessible, I’ve also created and app that let’s you experiment with this framework. It allows you to start with a recipe, or your own, and calculate it’s affinity scores. You can then adjust the recipe as aggressively or conservatively as you would like, and compute the actual notional measurements you’ll need.</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section class="slide level2 center">
+<h2>Thank you</h2>
+<p>Questions?</p>
+<aside class="notes">
+<ul>
+<li>This concludes my capstone presentation. I hope this inspires some data driven pizza making.</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section></section>
+<section>
+<section class="title-slide slide level1 appendix-divider center">
+<h1>Appendix</h1>
+
+</section>
+<section class="slide level2">
+<h2>Ingredient types by style</h2>
+
+<img data-src="slides_files/figure-revealjs/fig-types-output-1.svg" id="fig-types" class="r-stretch quarto-figure-center"><p class="caption">
+Figure&nbsp;5
+</p><ul>
+<li>Neapolitan → double zero flour · New York → bread and high-gluten · Instant yeast dominates</li>
+</ul>
+</section>
+<section class="slide level2">
+<h2>Centroid profiles</h2>
+
+<img data-src="slides_files/figure-revealjs/fig-centroids-output-1.svg" id="fig-centroids" class="r-stretch quarto-figure-center"><p class="caption">
+Figure&nbsp;6
+</p><ul>
+<li>Each cell is a centroid coordinate in standard deviations from the corpus mean</li>
+</ul>
+</section>
+<section class="slide level2">
+<h2>Cost of change</h2>
 <p><span class="math display">\[
 C(r' ; r) = \lambda_{\text{ratio}} \Delta_{\text{ratio}} + \lambda_{\text{type}} n_{\text{type}} + \lambda_{\text{remove}} n_{\text{remove}} + \lambda_{\text{add}} n_{\text{add}}
 \]</span></p>
 <ul>
 <li>Ratios bounded by what the corpus has observed</li>
 <li>Additions priced from zero, so small enrichments are not over-penalized</li>
-</ul>
-</section>
-<section class="slide level2">
-<h2>Adjusting toward Neapolitan</h2>
-
-<img data-src="slides_files/figure-revealjs/fig-adjust-pca-output-1.svg" id="fig-adjust-pca" class="r-stretch quarto-figure-center"><p class="caption">
-Figure&nbsp;6
-</p></section>
-<section class="slide level2">
-<h2>Does the adjustment work?</h2>
-<ul>
-<li>80 adjustments: every recipe toward each other style</li>
-<li>Nearest-centroid match: 9–14% before → 100% after (by construction)</li>
-<li>Independent classifiers agree: 97–100% (Neapolitan, Sicilian), 78–100% (New York)</li>
-<li>Distance to target: ~3.0 → 0.9–1.4</li>
-<li>Adjusted recipes land <strong>among real recipes</strong>, not between them</li>
 </ul>
 </section>
 <section class="slide level2">
@@ -606,40 +1017,16 @@ Figure&nbsp;6
 <ul>
 <li>No additions: New York 30%, Sicilian 48% success</li>
 </ul></li>
-<li>Type weight <span class="math inline">\(\gamma\)</span> trades convincingness against preserving ingredients
-<ul>
-<li>Kept <span class="math inline">\(\gamma = 1\)</span> to avoid tuning on the full corpus</li>
-</ul></li>
-</ul>
-</section></section>
-<section>
-<section class="title-slide slide level1 center">
-<h1>Conclusion</h1>
-
-</section>
-<section class="slide level2">
-<h2>Takeaways</h2>
-<ul>
-<li>Formulas alone carry real style signal
-<ul>
-<li>Affinity baseline 0.67 vs.&nbsp;majority 0.43; random forest 0.83</li>
-</ul></li>
-<li>A simple centroid is a competitive, interpretable target</li>
-<li>Constrained adjustment moves a formula toward a style while keeping the baker’s ingredients</li>
+<li>Type weight <span class="math inline">\(\gamma\)</span> trades convincingness against preserving ingredients</li>
 </ul>
 </section>
 <section class="slide level2">
-<h2>Limitations and next steps</h2>
+<h2>Limitations</h2>
 <ul>
 <li>Small pilot corpus (n = 40): wide uncertainty</li>
 <li>Process variables (fermentation, shaping, baking) not encoded</li>
 <li>Adjusted formulas are untested in a real kitchen</li>
-<li>Next: grow the dataset, add styles, bake and evaluate the adjusted doughs</li>
 </ul>
-</section>
-<section class="slide level2 center">
-<h2>Thank you</h2>
-<p>Questions?</p>
 
 </section></section>
     </div>
