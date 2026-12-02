@@ -1,0 +1,1417 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<script src="slides_files/libs/clipboard/clipboard.min.js"></script>
+<script src="slides_files/libs/quarto-html/tabby.min.js"></script>
+<script src="slides_files/libs/quarto-html/popper.min.js"></script>
+<script src="slides_files/libs/quarto-html/tippy.umd.min.js"></script>
+<link href="slides_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="slides_files/libs/quarto-html/light-border.css" rel="stylesheet">
+<link href="slides_files/libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.10.18">
+
+  <meta name="author" content="Kevin Havis">
+  <title>From Flour to Framework</title>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
+  <link rel="stylesheet" href="slides_files/libs/revealjs/dist/reset.css">
+  <link rel="stylesheet" href="slides_files/libs/revealjs/dist/reveal.css">
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    ul.task-list{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+      vertical-align: middle;
+    }
+  </style>
+  <link rel="stylesheet" href="slides_files/libs/revealjs/dist/theme/quarto-01092155e4dc145cbb39083981646b32.css">
+  <link href="slides_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
+  <link href="slides_files/libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
+  <link href="slides_files/libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
+  <link href="slides_files/libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
+  <style type="text/css">
+    .reveal div.sourceCode {
+      margin: 0;
+      overflow: auto;
+    }
+    .reveal div.hanging-indent {
+      margin-left: 1em;
+      text-indent: -1em;
+    }
+    .reveal .slide:not(.center) {
+      height: 100%;
+    }
+    .reveal .slide.scrollable {
+      overflow-y: auto;
+    }
+    .reveal .footnotes {
+      height: 100%;
+      overflow-y: auto;
+    }
+    .reveal .slide .absolute {
+      position: absolute;
+      display: block;
+    }
+    .reveal .footnotes ol {
+      counter-reset: ol;
+      list-style-type: none; 
+      margin-left: 0;
+    }
+    .reveal .footnotes ol li:before {
+      counter-increment: ol;
+      content: counter(ol) ". "; 
+    }
+    .reveal .footnotes ol li > p:first-child {
+      display: inline-block;
+    }
+    .reveal .slide ul,
+    .reveal .slide ol {
+      margin-bottom: 0.5em;
+    }
+    .reveal .slide ul li,
+    .reveal .slide ol li {
+      margin-top: 0.4em;
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide ul[role="tablist"] li {
+      margin-bottom: 0;
+    }
+    .reveal .slide ul li > *:first-child,
+    .reveal .slide ol li > *:first-child {
+      margin-block-start: 0;
+    }
+    .reveal .slide ul li > *:last-child,
+    .reveal .slide ol li > *:last-child {
+      margin-block-end: 0;
+    }
+    .reveal .slide .columns:nth-child(3) {
+      margin-block-start: 0.8em;
+    }
+    .reveal blockquote {
+      box-shadow: none;
+    }
+    .reveal .tippy-content>* {
+      margin-top: 0.2em;
+      margin-bottom: 0.7em;
+    }
+    .reveal .tippy-content>*:last-child {
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide > img.stretch.quarto-figure-center,
+    .reveal .slide > img.r-stretch.quarto-figure-center {
+      display: block;
+      margin-left: auto;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-left,
+    .reveal .slide > img.r-stretch.quarto-figure-left  {
+      display: block;
+      margin-left: 0;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-right,
+    .reveal .slide > img.r-stretch.quarto-figure-right  {
+      display: block;
+      margin-left: auto;
+      margin-right: 0; 
+    }
+  </style>
+</head>
+<body class="quarto-light">
+  <div class="reveal">
+    <div class="slides">
+
+<section class="quarto-title-block center">
+  <h1 class="title">From Flour to Framework</h1>
+  <p class="subtitle">Statistical Analysis, Classification, and Optimization of Pizza Dough</p>
+
+<div class="quarto-title-authors">
+<div class="quarto-title-author">
+<div class="quarto-title-author-name">
+Kevin Havis
+</div>
+</div>
+</div>
+
+</section>
+<section>
+<section class="title-slide slide level1 center">
+<h1>Motivation</h1>
+
+</section>
+<section class="slide level2">
+<h2>Ever been disappointed by a recipe?</h2>
+<ul>
+<li>Measurements were a little off</li>
+<li>Your oven runs hotter (or cooler) than the author’s</li>
+<li>The recipe was never well tested, or not well written</li>
+</ul>
+<aside class="notes">
+<ul>
+<li>Have you ever followed a recipe and been disappointed in the results?</li>
+<li>Many variables at play; maybe your measurements were off, perhaps your stove or oven is hotter than the recipe author, perhaps the recipe was not well tested or written</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section class="slide level2">
+<h2>Can we improve a recipe as written?</h2>
+<ul>
+<li>Start from a recipe exactly as written</li>
+<li>Find a principled way to improve it</li>
+<li>Test case: <strong>pizza dough</strong></li>
+</ul>
+<aside class="notes">
+<ul>
+<li>I started this project wondering if there was a way to take a recipe as-written, and find a way to improve it</li>
+<li>I love baking and immediately thought about pizza making - it’s something I spend a lot of time researching and investigating to puruse the kinds I’ve had in New York City and other places.</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section class="slide level2">
+<h2>Pizza at home is booming</h2>
+<div class="columns">
+<div class="column" style="width:40%;">
+<ul>
+<li>Gozney turnover: £12.9M (FY21) → £60.7M (FY24)</li>
+<li>Ooni: ~$200M revenue at peak</li>
+<li>4 of the top 15 rising US dough searches are <strong>Neapolitan</strong></li>
+</ul>
+</div><div class="column" style="width:60%;">
+<p><img data-src="figures/pizza_dough_rising_queries_light.svg"></p>
+</div></div>
+<aside class="notes">
+<ul>
+<li>Turns out I’m not alone - people seem to be very interested in making pizza at home based on Google search trends and the success of companies like Ooni and Gozney who provide specialzied equipment</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section></section>
+<section>
+<section class="title-slide slide level1 center">
+<h1>Research Question</h1>
+
+</section>
+<section class="slide level2">
+<h2>Research questions</h2>
+<ol type="1">
+<li>Can we take the data in a pizza dough recipe and determine <strong>what style it is</strong>?</li>
+<li>If so, can we <strong>measure and adjust</strong> a recipe to be closer to a particular result?</li>
+</ol>
+<aside class="notes">
+<ul>
+<li>So my research started, as all good research does, with the research question;</li>
+<li>Can we actually take the data in a pizza dough recipe and determine what style it is?</li>
+<li>If we can, then are we able to measure or adjust a recipe to be closer to a particular result?</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section></section>
+<section>
+<section class="title-slide slide level1 center">
+<h1>Pizza Styles</h1>
+
+</section>
+<section class="slide level2">
+<h2>Three popular styles</h2>
+<div class="columns">
+<div class="column" style="width:33%;">
+<h3>Neapolitan</h3>
+<p><img data-src="figures/style_neapolitan.jpg" class="style-img"></p>
+<ul>
+<li>Soft, unenriched dough</li>
+<li>Very hot wood-fired oven</li>
+<li>Double zero flour</li>
+</ul>
+</div><div class="column" style="width:33%;">
+<h3>New York</h3>
+<p><img data-src="figures/style_new_york.jpg" class="style-img"></p>
+<ul>
+<li>Large, thin, by the slice</li>
+<li>Bread / high-gluten flour</li>
+<li>Often adds sugar and oil</li>
+</ul>
+</div><div class="column" style="width:33%;">
+<h3>Sicilian</h3>
+<p><img data-src="figures/style_sicilian.jpg" class="style-img"></p>
+<ul>
+<li>Thick, bready, focaccia-like</li>
+<li>High Oils</li>
+<li>High hydration</li>
+</ul>
+</div></div>
+<div class="credit">
+<p>Images from Wikipedia via Wikimedia Commons: Bex Walton (CC BY 2.0), Hungrydudes (CC BY 2.0), Rino Porrovecchio (CC BY-SA 2.0)</p>
+</div>
+<aside class="notes">
+<p>We narrowed in on the most popular styles; New York, Neapolitan, Sicillian</p>
+<ul>
+<li>Summary for each, with a picture?</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section></section>
+<section>
+<section class="title-slide slide level1 center">
+<h1>Data</h1>
+
+</section>
+<section class="slide level2">
+<h2>Building an expert corpus</h2>
+<div class="columns">
+<div class="column" style="width:55%;">
+<ul>
+<li>Food scientists, chefs, and pizza experts
+<ul>
+<li>Kenji López-Alt, Chris Young, Ken Forkish</li>
+<li>Gozney, Ooni, King Arthur</li>
+<li>Well-known pizzerias and online communities</li>
+</ul></li>
+<li>Style labels come <strong>from the experts</strong>, and we test them later</li>
+</ul>
+</div><div class="column" style="width:45%;">
+<div class="cell" data-execution_count="2">
+<div id="tbl-style-counts" class="cell quarto-float quarto-figure quarto-figure-center" data-execution_count="2">
+<figure class="quarto-float quarto-float-tbl">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl quarto-uncaptioned" id="tbl-style-counts-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;1
+</figcaption>
+<div aria-describedby="tbl-style-counts-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="25">
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Style</th>
+<th style="text-align: right;">Recipes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Neapolitan</td>
+<td style="text-align: right;">12</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">New York</td>
+<td style="text-align: right;">17</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Sicilian</td>
+<td style="text-align: right;">11</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Total</td>
+<td style="text-align: right;">40</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+</div></div>
+<aside class="notes">
+<ul>
+<li>As part of these project, I built my own by finding expert recipes by real food scientists, chefs, and pizza experts. We were able to find 40 recipes across New York Style, Sicillian, and Neapolitan styles from experts, well known pizza restaurants, and other leaders in online pizza making communities.</li>
+<li>Remember for later that these labels come from the recipes themselves, as provided by the experts - we will test that later.</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section class="slide level2">
+<h2>Baker’s percentages</h2>
+<div class="columns">
+<div class="column" style="width:45%;">
+<ul>
+<li>Every ingredient relative to the flour’s weight</li>
+</ul>
+<p><span class="math display">\[
+p_i = 100 \cdot \frac{m_i}{m_{\text{flour}}}
+\]</span></p>
+<ul>
+<li>Easy to scale</li>
+<li>Normalized, so recipes compare side by side</li>
+</ul>
+</div><div class="column" style="width:55%;">
+<div class="cell" data-execution_count="3">
+<div id="tbl-worked-example" class="cell quarto-float quarto-figure quarto-figure-center" data-execution_count="3">
+<figure class="quarto-float quarto-float-tbl">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl quarto-uncaptioned" id="tbl-worked-example-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;2
+</figcaption>
+<div aria-describedby="tbl-worked-example-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="26">
+<table class="caption-top">
+<colgroup>
+<col style="width: 17%">
+<col style="width: 55%">
+<col style="width: 16%">
+<col style="width: 11%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Ingredient</th>
+<th style="text-align: left;">As published</th>
+<th style="text-align: right;">Baker’s %</th>
+<th style="text-align: left;">Type</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Flour</td>
+<td style="text-align: left;">20 ounces … bread flour</td>
+<td style="text-align: right;">100.00</td>
+<td style="text-align: left;">Tipo 00</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Water</td>
+<td style="text-align: left;">13 ounces water</td>
+<td style="text-align: right;">65.00</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Salt</td>
+<td style="text-align: left;">.4 ounces kosher salt (about 4 teaspoons)</td>
+<td style="text-align: right;">2.00</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Yeast</td>
+<td style="text-align: left;">.3 ounces (about 2 teaspoons) instant yeast</td>
+<td style="text-align: right;">1.50</td>
+<td style="text-align: left;">Instant</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Fat</td>
+<td style="text-align: left;">(not present in source)</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: left;">None</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Sugar</td>
+<td style="text-align: left;">(not present in source)</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: left;">None</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+</div></div>
+<aside class="notes">
+<ul>
+<li>The best recipes are written in baker’s percentages. Doughs are usually simple and only have a few ingredients, and baker’s percentages expresses these ingredients in terms of relative percentages to the weight of the flour, say, 100%, 65% water. This makes it simple to scale recipes, and for us, it creates nicely normalized representations of the recipes for modeling, such that these recipes can be compared side by side</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section class="slide level2">
+<h2>Baker’s percentages by style</h2>
+
+<img data-src="slides_files/figure-revealjs/fig-features-output-1.svg" id="fig-features" class="r-stretch quarto-figure-center"><p class="caption">
+Figure&nbsp;1
+</p><ul>
+<li>Neapolitan: no fat, more salt · Sicilian: highest hydration · New York: in between</li>
+</ul>
+</section></section>
+<section>
+<section class="title-slide slide level1 center">
+<h1>Feature Space &amp; Centroids</h1>
+
+</section>
+<section class="slide level2">
+<h2>“Pizza space”</h2>
+<ul>
+<li>Standardize every recipe into one format
+<ul>
+<li>Ratios scaled: <span class="math inline">\(z_i = (p_i - \mu_i) / \sigma_i\)</span></li>
+<li>Ingredient types (flour, yeast, fat, sugar) encoded</li>
+</ul></li>
+<li>Each recipe becomes a point <span class="math inline">\(\mathbf{x} \in \mathbb{R}^{20}\)</span></li>
+<li>Now we can <strong>measure the distance</strong> between any two recipes</li>
+</ul>
+<aside class="notes">
+<ul>
+<li>We take these recipes, convert htem into the standardized format, which gives us our feature space, or “pizza space” as I like to call it. By doing this, we can now numerically measure the distance between points in pizza space, letting us understand how far a given recipe is from another.</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section class="slide level2">
+<h2>Style neighborhoods</h2>
+
+<img data-src="slides_files/figure-revealjs/fig-pca-output-1.svg" id="fig-pca" class="r-stretch quarto-figure-center"><p class="caption">
+Figure&nbsp;2
+</p><aside class="notes">
+<ul>
+<li>Image of principle component 2d space</li>
+<li>So we take all our recipes, and based on the label provided by the recipe author, we can plot out where the Neapolitan neighborhood is, the New York neighborhood, and the sicillian.</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section class="slide level2">
+<h2>Style centroids</h2>
+<ul>
+<li>The center of each neighborhood: the average recipe of that style</li>
+</ul>
+<p><span class="math display">\[
+\mathbf{c}_s = \frac{1}{\lvert\mathcal{D}_s\rvert} \sum_{r \in \mathcal{D}_s} \mathbf{x}^{(r)}
+\]</span></p>
+<ul>
+<li>One centroid each for Neapolitan, New York, and Sicilian</li>
+</ul>
+<aside class="notes">
+<ul>
+<li>Furthermore, we can calculate the exact point between each neighborhood to find the center - we call this point the style centroid</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section class="slide level2">
+<h2>Affinity scores</h2>
+<div class="columns">
+<div class="column" style="width:50%;">
+<ul>
+<li>How alike a recipe is to each style, from its distance to each centroid</li>
+</ul>
+<p><span class="math display">\[
+a_s(\mathbf{x}) = \frac{\exp\big(-\delta_s(\mathbf{x})\big)}{\sum_{s' \in \mathcal{S}} \exp\big(-\delta_{s'}(\mathbf{x})\big)}
+\]</span></p>
+<ul>
+<li>A recipe can be a <strong>split</strong> across styles</li>
+</ul>
+</div><div class="column" style="width:50%;">
+<div class="cell" data-execution_count="6">
+<div id="tbl-affinity-examples" class="cell quarto-float quarto-figure quarto-figure-center" data-execution_count="6">
+<figure class="quarto-float quarto-float-tbl">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl quarto-uncaptioned" id="tbl-affinity-examples-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;3
+</figcaption>
+<div aria-describedby="tbl-affinity-examples-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="29">
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Recipe</th>
+<th style="text-align: left;">Neapolitan</th>
+<th style="text-align: left;">New York</th>
+<th style="text-align: left;">Sicilian</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">neapolitan_010</td>
+<td style="text-align: left;">76%</td>
+<td style="text-align: left;">12%</td>
+<td style="text-align: left;">12%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">new_york_006</td>
+<td style="text-align: left;">12%</td>
+<td style="text-align: left;">67%</td>
+<td style="text-align: left;">21%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">sicilian_005</td>
+<td style="text-align: left;">13%</td>
+<td style="text-align: left;">22%</td>
+<td style="text-align: left;">65%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+</div></div>
+<aside class="notes">
+<ul>
+<li>With all this work done, we can now calculate affinity scores, which put simply, represents the distance between any recipe and a centroid. We now have the means to describe how alike a recipe is to a particular style, and we can even do this in split percentages; a recipe can be 70% Neapolitan, 10% Sicillian, and 20% New York style</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section></section>
+<section>
+<section class="title-slide slide level1 center">
+<h1>Recipe Optimization</h1>
+
+</section>
+<section class="slide level2">
+<h2>Moving a recipe toward a style</h2>
+
+<img data-src="slides_files/figure-revealjs/fig-adjust-pca-output-1.svg" id="fig-adjust-pca" class="r-stretch quarto-figure-center"><p class="caption">
+Figure&nbsp;3
+</p><aside class="notes">
+<ul>
+<li>Now that we can measure a recipe, and we know how far it is from a centroid, we can move that recipe towards the centroid, translating that movement in pizza space to actual changes in the baker’s percentages.</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section class="slide level2">
+<h2>Blending styles</h2>
+<ul>
+<li>Most home bakers don’t want <em>exactly</em> a Neapolitan pie</li>
+<li>Customization is part of the fun</li>
+<li>Target any blend of styles:</li>
+</ul>
+<p><span class="math display">\[
+\tilde{\mathbf{c}} = \sum_{s \in \mathcal{S}} \omega_s \mathbf{c}_s
+\]</span></p>
+<ul>
+<li>e.g.&nbsp;60% Neapolitan, 40% New York</li>
+</ul>
+<aside class="notes">
+<ul>
+<li>But for many people, their ideal outcome isn’t exactly a neapolitan pie, or exactly a Sicillian. Part of the fun of making pizza at home is customization.</li>
+<li>So can we specify a blend of styles, and come up with a recipe that accomodates that blend? Turns out, yes!</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section class="slide level2">
+<h2>Constrained adjustment</h2>
+<p><span class="math display">\[
+r^{*} = \operatorname*{arg\,min}_{r'} \Big[ \underbrace{\lambda_{\text{target}} \lVert \mathbf{x}' - \tilde{\mathbf{c}} \rVert^2}_{\text{distance to target}} + \underbrace{C(r' ; r)}_{\text{cost of change}} \Big]
+\]</span></p>
+<ul>
+<li>Can move exactly to the target, or</li>
+<li>Penalize big changes:
+<ul>
+<li>Swapping flour types</li>
+<li>Adding or removing fats and sugars</li>
+<li>Replacing a sourdough starter with commercial yeast</li>
+</ul></li>
+<li>Keeps only the most impactful changes</li>
+</ul>
+<aside class="notes">
+<ul>
+<li>We do this using a specialized optimization function that gradually moves a recipe towards a point in pizza space. The function is parameterized; it can either exactly adjust a recipe to that point, or a penalty can be enabled to punish it for making large changes (swapping out flour types, adding or removing fats and sugars, repalcing your sourdough starter with commercial yeast, so on), which will balance the adjustment and only make the most impactful changes.</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section></section>
+<section>
+<section class="title-slide slide level1 center">
+<h1>Validation</h1>
+
+</section>
+<section class="slide level2">
+<h2>Is it all the same signal?</h2>
+<p>Three elements that could be subjective:</p>
+<ol type="1">
+<li><strong>Expert labels</strong></li>
+<li><strong>Affinity centroids</strong> (computed from those labels)</li>
+<li><strong>Adjusted recipes</strong></li>
+</ol>
+<p>→ Test all three with classification models</p>
+<aside class="notes">
+<ul>
+<li>We have three main elements that seem somewhat subjective; the expert lables, the affinity centroids (computed from those labels), and the adjusted recipes. How can we prove that they are based in the same signal from the data?</li>
+<li>To test this, we trained and ran classification models against all of them.</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section class="slide level2">
+<h2>Expert labels hold up</h2>
+<div class="columns">
+<div class="column" style="width:40%;">
+<ul>
+<li>5-fold cross-validation, 20 repeats</li>
+<li>All models well above guessing the majority class</li>
+<li>Random forest most accurate</li>
+</ul>
+</div><div class="column" style="width:60%;">
+<div class="cell" data-execution_count="8">
+<div id="tbl-cv-results" class="cell quarto-float quarto-figure quarto-figure-center" data-execution_count="8">
+<figure class="quarto-float quarto-float-tbl">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl quarto-uncaptioned" id="tbl-cv-results-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;4
+</figcaption>
+<div aria-describedby="tbl-cv-results-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="31">
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Model</th>
+<th style="text-align: left;">Accuracy</th>
+<th style="text-align: left;">Macro F1</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">random forest</td>
+<td style="text-align: left;">0.83 ± 0.06</td>
+<td style="text-align: left;">0.82 ± 0.06</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">SVM (rbf)</td>
+<td style="text-align: left;">0.78 ± 0.03</td>
+<td style="text-align: left;">0.77 ± 0.04</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">logistic regression</td>
+<td style="text-align: left;">0.74 ± 0.03</td>
+<td style="text-align: left;">0.72 ± 0.04</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">k-NN (k=3)</td>
+<td style="text-align: left;">0.68 ± 0.05</td>
+<td style="text-align: left;">0.65 ± 0.05</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">affinity baseline</td>
+<td style="text-align: left;">0.67 ± 0.05</td>
+<td style="text-align: left;">0.63 ± 0.06</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">majority class</td>
+<td style="text-align: left;">0.42 ± 0.00</td>
+<td style="text-align: left;">0.20 ± 0.00</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+</div></div>
+<aside class="notes">
+<ul>
+<li>We found that the expert labels are generally well aligned.</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section class="slide level2">
+<h2>Centroids agree with the labels</h2>
+
+<img data-src="slides_files/figure-revealjs/fig-confusion-output-1.svg" id="fig-confusion" class="r-stretch quarto-figure-center"><p class="caption">
+Figure&nbsp;4
+</p><ul>
+<li>The affinity centroid baseline makes similar calls to the best models</li>
+</ul>
+<aside class="notes">
+<ul>
+<li>We also compared to the affinity centroids to make sure the centroid didn’t drift from the labeled styles</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section class="slide level2">
+<h2>Adjusted recipes land in the right neighborhood</h2>
+<ul>
+<li>Adjusted every recipe toward each other style: 80 adjustments</li>
+<li>Independent classifiers agree with the target style
+<ul>
+<li>97–100% toward Neapolitan and Sicilian</li>
+<li>78–100% toward New York</li>
+</ul></li>
+<li>Adjusted recipes sit <strong>among real recipes</strong>, not in empty space</li>
+</ul>
+<aside class="notes">
+<ul>
+<li>We then finally took each recipe in our corpus and adjusted it towards another style, passing those resulting recipes through the classifiers again to show the adjusted recipes reliably landed in the correct style neighborhood.</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section></section>
+<section>
+<section class="title-slide slide level1 center">
+<h1>Conclusion</h1>
+
+</section>
+<section class="slide level2">
+<h2>What we found</h2>
+<ul>
+<li>Expert recipes are consistent, and dough formulas carry <strong>real style signal</strong></li>
+<li>Affinity centroids work as <strong>targets</strong> for adjusting recipes</li>
+<li>Recipes can be moved toward a target style, even when <strong>constrained</strong> to the baker’s ingredients and preferences</li>
+</ul>
+<aside class="notes">
+<ul>
+<li>So we found that expert recipes are consistent and there is real signal in the pizza dough recipes that can be predictive of their culinary style</li>
+<li>We found that we can compute affinity centroids and use them as targets in adjusting recipes towards a particular outcome</li>
+<li>And we found that we can indeed “improve” a recipe towards a particular target style, even while constrained with specific ingredients or preferences that the baker may want.</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section class="slide level2">
+<h2>Try it yourself</h2>
+<div class="columns">
+<div class="column" style="width:35%;">
+<ul>
+<li>Start from a corpus recipe, or your own</li>
+<li>See its affinity scores</li>
+<li>Adjust conservatively or aggressively</li>
+<li>Get the actual measurements to bake</li>
+</ul>
+<p><a href="https://nmhkweguaiojazj8q6ufqo.streamlit.app/" class="app-link">Open the app →</a></p>
+</div><div class="column" style="width:65%;">
+<p><img data-src="figures/app_screenshot.png" class="screenshot"></p>
+</div></div>
+<aside class="notes">
+<ul>
+<li>TO make this accessible, I’ve also created and app that let’s you experiment with this framework. It allows you to start with a recipe, or your own, and calculate it’s affinity scores. You can then adjust the recipe as aggressively or conservatively as you would like, and compute the actual notional measurements you’ll need.</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section class="slide level2 center">
+<h2>Thank you</h2>
+<p>Questions?</p>
+<aside class="notes">
+<ul>
+<li>This concludes my capstone presentation. I hope this inspires some data driven pizza making.</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section></section>
+<section>
+<section class="title-slide slide level1 appendix-divider center">
+<h1>Appendix</h1>
+
+</section>
+<section class="slide level2">
+<h2>Ingredient types by style</h2>
+
+<img data-src="slides_files/figure-revealjs/fig-types-output-1.svg" id="fig-types" class="r-stretch quarto-figure-center"><p class="caption">
+Figure&nbsp;5
+</p><ul>
+<li>Neapolitan → double zero flour · New York → bread and high-gluten · Instant yeast dominates</li>
+</ul>
+</section>
+<section class="slide level2">
+<h2>Centroid profiles</h2>
+
+<img data-src="slides_files/figure-revealjs/fig-centroids-output-1.svg" id="fig-centroids" class="r-stretch quarto-figure-center"><p class="caption">
+Figure&nbsp;6
+</p><ul>
+<li>Each cell is a centroid coordinate in standard deviations from the corpus mean</li>
+</ul>
+</section>
+<section class="slide level2">
+<h2>Cost of change</h2>
+<p><span class="math display">\[
+C(r' ; r) = \lambda_{\text{ratio}} \Delta_{\text{ratio}} + \lambda_{\text{type}} n_{\text{type}} + \lambda_{\text{remove}} n_{\text{remove}} + \lambda_{\text{add}} n_{\text{add}}
+\]</span></p>
+<ul>
+<li>Ratios bounded by what the corpus has observed</li>
+<li>Additions priced from zero, so small enrichments are not over-penalized</li>
+</ul>
+</section>
+<section class="slide level2">
+<h2>Sensitivity</h2>
+<ul>
+<li>Neapolitan reachable under every weight setting</li>
+<li>Enriched styles depend on additions
+<ul>
+<li>No additions: New York 30%, Sicilian 48% success</li>
+</ul></li>
+<li>Type weight <span class="math inline">\(\gamma\)</span> trades convincingness against preserving ingredients</li>
+</ul>
+</section>
+<section class="slide level2">
+<h2>Limitations</h2>
+<ul>
+<li>Small pilot corpus (n = 40): wide uncertainty</li>
+<li>Process variables (fermentation, shaping, baking) not encoded</li>
+<li>Adjusted formulas are untested in a real kitchen</li>
+</ul>
+
+</section></section>
+    </div>
+  <div class="quarto-auto-generated-content" style="display: none;">
+<div class="footer footer-default">
+
+</div>
+</div></div>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script>
+  <script src="slides_files/libs/revealjs/dist/reveal.js"></script>
+  <!-- reveal.js plugins -->
+  <script src="slides_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script>
+  <script src="slides_files/libs/revealjs/plugin/pdf-export/pdfexport.js"></script>
+  <script src="slides_files/libs/revealjs/plugin/reveal-menu/menu.js"></script>
+  <script src="slides_files/libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script>
+  <script src="slides_files/libs/revealjs/plugin/quarto-support/support.js"></script>
+  
+
+  <script src="slides_files/libs/revealjs/plugin/notes/notes.js"></script>
+  <script src="slides_files/libs/revealjs/plugin/search/search.js"></script>
+  <script src="slides_files/libs/revealjs/plugin/zoom/zoom.js"></script>
+  <script src="slides_files/libs/revealjs/plugin/math/math.js"></script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script>
+
+  <script>
+
+      // Full list of configuration options available at:
+      // https://revealjs.com/config/
+      Reveal.initialize({
+'controlsAuto': true,
+'previewLinksAuto': true,
+'pdfSeparateFragments': false,
+'autoAnimateEasing': "ease",
+'autoAnimateDuration': 1,
+'autoAnimateUnmatched': true,
+'jumpToSlide': true,
+'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"<i class=\"fas fa-gear\"></i>","content":"<ul class=\"slide-menu-items\">\n<li class=\"slide-tool-item active\" data-item=\"0\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\"><kbd>f</kbd> Fullscreen</a></li>\n<li class=\"slide-tool-item\" data-item=\"1\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\"><kbd>s</kbd> Speaker View</a></li>\n<li class=\"slide-tool-item\" data-item=\"2\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\"><kbd>o</kbd> Slide Overview</a></li>\n<li class=\"slide-tool-item\" data-item=\"3\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\"><kbd>e</kbd> PDF Export Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"4\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\"><kbd>r</kbd> Scroll View Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"5\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\"><kbd>?</kbd> Keyboard Help</a></li>\n</ul>"}],"openButton":true},
+'smaller': false,
+ 
+        // Display controls in the bottom right corner
+        controls: false,
+
+        // Help the user learn the controls by providing hints, for example by
+        // bouncing the down arrow when they first encounter a vertical slide
+        controlsTutorial: false,
+
+        // Determines where controls appear, "edges" or "bottom-right"
+        controlsLayout: 'edges',
+
+        // Visibility rule for backwards navigation arrows; "faded", "hidden"
+        // or "visible"
+        controlsBackArrows: 'faded',
+
+        // Display a presentation progress bar
+        progress: true,
+
+        // Display the page number of the current slide
+        slideNumber: 'c/t',
+
+        // 'all', 'print', or 'speaker'
+        showSlideNumber: 'all',
+
+        // Add the current slide number to the URL hash so that reloading the
+        // page/copying the URL will return you to the same slide
+        hash: true,
+
+        // Start with 1 for the hash rather than 0
+        hashOneBasedIndex: false,
+
+        // Flags if we should monitor the hash and change slides accordingly
+        respondToHashChanges: true,
+
+        // Push each slide change to the browser history
+        history: true,
+
+        // Enable keyboard shortcuts for navigation
+        keyboard: true,
+
+        // Enable the slide overview mode
+        overview: true,
+
+        // Disables the default reveal.js slide layout (scaling and centering)
+        // so that you can use custom CSS layout
+        disableLayout: false,
+
+        // Vertical centering of slides
+        center: false,
+
+        // Enables touch navigation on devices with touch input
+        touch: true,
+
+        // Loop the presentation
+        loop: false,
+
+        // Change the presentation direction to be RTL
+        rtl: false,
+
+        // see https://revealjs.com/vertical-slides/#navigation-mode
+        navigationMode: 'linear',
+
+        // Randomizes the order of slides each time the presentation loads
+        shuffle: false,
+
+        // Turns fragments on and off globally
+        fragments: true,
+
+        // Flags whether to include the current fragment in the URL,
+        // so that reloading brings you to the same fragment position
+        fragmentInURL: false,
+
+        // Flags if the presentation is running in an embedded mode,
+        // i.e. contained within a limited portion of the screen
+        embedded: false,
+
+        // Flags if we should show a help overlay when the questionmark
+        // key is pressed
+        help: true,
+
+        // Flags if it should be possible to pause the presentation (blackout)
+        pause: true,
+
+        // Flags if speaker notes should be visible to all viewers
+        showNotes: false,
+
+        // Global override for autoplaying embedded media (null/true/false)
+        autoPlayMedia: null,
+
+        // Global override for preloading lazy-loaded iframes (null/true/false)
+        preloadIframes: null,
+
+        // Number of milliseconds between automatically proceeding to the
+        // next slide, disabled when set to 0, this value can be overwritten
+        // by using a data-autoslide attribute on your slides
+        autoSlide: 0,
+
+        // Stop auto-sliding after user input
+        autoSlideStoppable: true,
+
+        // Use this method for navigation when auto-sliding
+        autoSlideMethod: null,
+
+        // Specify the average time in seconds that you think you will spend
+        // presenting each slide. This is used to show a pacing timer in the
+        // speaker view
+        defaultTiming: null,
+
+        // Enable slide navigation via mouse wheel
+        mouseWheel: false,
+
+        // The display mode that will be used to show slides
+        display: 'block',
+
+        // Hide cursor if inactive
+        hideInactiveCursor: true,
+
+        // Time before the cursor is hidden (in ms)
+        hideCursorTime: 5000,
+
+        // Opens links in an iframe preview overlay
+        previewLinks: false,
+
+        // Transition style (none/fade/slide/convex/concave/zoom)
+        transition: 'none',
+
+        // Transition speed (default/fast/slow)
+        transitionSpeed: 'default',
+
+        // Transition style for full page slide backgrounds
+        // (none/fade/slide/convex/concave/zoom)
+        backgroundTransition: 'none',
+
+        // Number of slides away from the current that are visible
+        viewDistance: 3,
+
+        // Number of slides away from the current that are visible on mobile
+        // devices. It is advisable to set this to a lower number than
+        // viewDistance in order to save resources.
+        mobileViewDistance: 2,
+
+        // The "normal" size of the presentation, aspect ratio will be preserved
+        // when the presentation is scaled to fit different resolutions. Can be
+        // specified using percentage units.
+        width: 1050,
+
+        height: 700,
+
+        // Factor of the display size that should remain empty around the content
+        margin: 0.1,
+
+        math: {
+          mathjax: 'https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js',
+          config: 'TeX-AMS_HTML-full',
+          tex2jax: {
+            inlineMath: [['\\(','\\)']],
+            displayMath: [['\\[','\\]']],
+            balanceBraces: true,
+            processEscapes: false,
+            processRefs: true,
+            processEnvironments: true,
+            preview: 'TeX',
+            skipTags: ['script','noscript','style','textarea','pre','code'],
+            ignoreClass: 'tex2jax_ignore',
+            processClass: 'tex2jax_process'
+          },
+        },
+
+        // reveal.js plugins
+        plugins: [QuartoLineHighlight, PdfExport, RevealMenu, QuartoSupport,
+
+          RevealMath,
+          RevealNotes,
+          RevealSearch,
+          RevealZoom
+        ]
+      });
+    </script>
+    <script id="quarto-html-after-body" type="application/javascript">
+      window.document.addEventListener("DOMContentLoaded", function (event) {
+        const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
+        tabsets.forEach(function(tabset) {
+          const tabby = new Tabby('#' + tabset.id);
+        });
+        const isCodeAnnotation = (el) => {
+          for (const clz of el.classList) {
+            if (clz.startsWith('code-annotation-')) {                     
+              return true;
+            }
+          }
+          return false;
+        }
+        const onCopySuccess = function(e) {
+          // button target
+          const button = e.trigger;
+          // don't keep focus
+          button.blur();
+          // flash "checked"
+          button.classList.add('code-copy-button-checked');
+          var currentTitle = button.getAttribute("title");
+          button.setAttribute("title", "Copied!");
+          let tooltip;
+          if (window.bootstrap) {
+            button.setAttribute("data-bs-toggle", "tooltip");
+            button.setAttribute("data-bs-placement", "left");
+            button.setAttribute("data-bs-title", "Copied!");
+            tooltip = new bootstrap.Tooltip(button, 
+              { trigger: "manual", 
+                customClass: "code-copy-button-tooltip",
+                offset: [0, -8]});
+            tooltip.show();    
+          }
+          setTimeout(function() {
+            if (tooltip) {
+              tooltip.hide();
+              button.removeAttribute("data-bs-title");
+              button.removeAttribute("data-bs-toggle");
+              button.removeAttribute("data-bs-placement");
+            }
+            button.setAttribute("title", currentTitle);
+            button.classList.remove('code-copy-button-checked');
+          }, 1000);
+          // clear code selection
+          e.clearSelection();
+        }
+        const getTextToCopy = function(trigger) {
+          const outerScaffold = trigger.parentElement.cloneNode(true);
+          const codeEl = outerScaffold.querySelector('code');
+          for (const childEl of codeEl.children) {
+            if (isCodeAnnotation(childEl)) {
+              childEl.remove();
+            }
+          }
+          return codeEl.innerText;
+        }
+        const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+          text: getTextToCopy
+        });
+        clipboard.on('success', onCopySuccess);
+        if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+          const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+            text: getTextToCopy,
+            container: window.document.getElementById('quarto-embedded-source-code-modal')
+          });
+          clipboardModal.on('success', onCopySuccess);
+        }
+          var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+          var mailtoRegex = new RegExp(/^mailto:/);
+            var filterRegex = new RegExp('/' + window.location.host + '/');
+          var isInternal = (href) => {
+              return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+          }
+          // Inspect non-navigation links and adorn them if external
+         var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+          for (var i=0; i<links.length; i++) {
+            const link = links[i];
+            if (!isInternal(link.href)) {
+              // undo the damage that might have been done by quarto-nav.js in the case of
+              // links that we want to consider external
+              if (link.dataset.originalHref !== undefined) {
+                link.href = link.dataset.originalHref;
+              }
+            }
+          }
+        function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+          const config = {
+            allowHTML: true,
+            maxWidth: 500,
+            delay: 100,
+            arrow: false,
+            appendTo: function(el) {
+                return el.closest('section.slide') || el.parentElement;
+            },
+            interactive: true,
+            interactiveBorder: 10,
+            theme: 'light-border',
+            placement: 'bottom-start',
+          };
+          if (contentFn) {
+            config.content = contentFn;
+          }
+          if (onTriggerFn) {
+            config.onTrigger = onTriggerFn;
+          }
+          if (onUntriggerFn) {
+            config.onUntrigger = onUntriggerFn;
+          }
+            config['offset'] = [0,0];
+            config['maxWidth'] = 700;
+          window.tippy(el, config); 
+        }
+        const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+        for (var i=0; i<noterefs.length; i++) {
+          const ref = noterefs[i];
+          tippyHover(ref, function() {
+            // use id or data attribute instead here
+            let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+            try { href = new URL(href).hash; } catch {}
+            const id = href.replace(/^#\/?/, "");
+            const note = window.document.getElementById(id);
+            if (note) {
+              return note.innerHTML;
+            } else {
+              return "";
+            }
+          });
+        }
+        const findCites = (el) => {
+          const parentEl = el.parentElement;
+          if (parentEl) {
+            const cites = parentEl.dataset.cites;
+            if (cites) {
+              return {
+                el,
+                cites: cites.split(' ')
+              };
+            } else {
+              return findCites(el.parentElement)
+            }
+          } else {
+            return undefined;
+          }
+        };
+        var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+        for (var i=0; i<bibliorefs.length; i++) {
+          const ref = bibliorefs[i];
+          const citeInfo = findCites(ref);
+          if (citeInfo) {
+            tippyHover(citeInfo.el, function() {
+              var popup = window.document.createElement('div');
+              citeInfo.cites.forEach(function(cite) {
+                var citeDiv = window.document.createElement('div');
+                citeDiv.classList.add('hanging-indent');
+                citeDiv.classList.add('csl-entry');
+                var biblioDiv = window.document.getElementById('ref-' + cite);
+                if (biblioDiv) {
+                  citeDiv.innerHTML = biblioDiv.innerHTML;
+                }
+                popup.appendChild(citeDiv);
+              });
+              return popup.innerHTML;
+            });
+          }
+        }
+      });
+      </script>
+    
+
+</body></html>
