@@ -2,6 +2,7 @@
 title: "From Flour to Framework"
 subtitle: "Statistical Analysis, Classification, and Optimization of Pizza Dough"
 author: "Kevin Havis"
+bibliography: ../references.bib
 format:
   revealjs:
     theme: [default, slides.scss]
@@ -58,37 +59,17 @@ pipe = load_or_fit_centroids(recipes)
 WORKED_EXAMPLE = "neapolitan_001"
 ```
 
-# Motivation
-
-## Ever been disappointed by a recipe?
-
-- Measurements were a little off
-- Your oven runs hotter (or cooler) than the author's
-- The recipe was never well tested, or not well written
-
-::: notes
-- Have you ever followed a recipe and been disappointed in the results?
-- Many variables at play; maybe your measurements were off, perhaps your stove or oven is hotter than the recipe author, perhaps the recipe was not well tested or written
-:::
-
-## Can we improve a recipe as written?
-
-- Start from a recipe exactly as written
-- Find a principled way to improve it
-- Test case: **pizza dough**
-
-::: notes
-- I started this project wondering if there was a way to take a recipe as-written, and find a way to improve it
-- I love baking and immediately thought about pizza making - it's something I spend a lot of time researching and investigating to puruse the kinds I've had in New York City and other places.
-:::
+# Background & Motivation
 
 ## Pizza at home is booming
 
 :::: {.columns}
 ::: {.column width="40%"}
-- Gozney turnover: £12.9M (FY21) → £60.7M (FY24)
-- Ooni: ~$200M revenue at peak
-- 4 of the top 15 rising US dough searches are **Neapolitan**
+- Gozney: £12.9M (2021) → £60.7M (2021)
+- Ooni: $200M (2025)
+- Of the top 15 rising Google searches containing "pizza dough"
+  - 4 are style-specific ("Neapolitan")
+  - 6 are ingredient-specific ("00 flour")
 :::
 ::: {.column width="60%"}
 ![](figures/pizza_dough_rising_queries_light.svg)
@@ -96,10 +77,34 @@ WORKED_EXAMPLE = "neapolitan_001"
 ::::
 
 ::: notes
-- Turns out I'm not alone - people seem to be very interested in making pizza at home based on Google search trends and the success of companies like Ooni and Gozney who provide specialzied equipment
+- Recently as a hobby, I've been spending a lot of time trying to dial my New York style pizza dough recipe. 
+- Turns out I'm not alone; many people are also beginning to invest in at-home pizza making.
+- Google search trends for "pizza dough" show the top results focused on pizza dough for particular regional styles, such as Neapolitan, as well as using specific ingredients like sourdough starter.
+- Ooni and Gozney, two companies that make specialized, high temperature pizza ovens, have also seen commercial success, with significant revenue growth in the last five years
+- Consumers are clearly willing to spend the money for the specialized equipment, but can we help them save time and materials as they dial in their particular pizza dough recipes?
 :::
 
+## How do we improve the process? 
+
+- Recipe development has three main steps:
+  - Find a quality recipe for the particular style
+  - Make the recipe, as exactly as possible
+  - Evaluate the results
+  - Make adjustments
+  - Repeat
+- Often we are targeting a specific culinary style
+- Can we use data science to improve the process?
+
+::: notes
+- The typical process looks something like this; a pizza maker will start with some recipe from a source they trust, labeled with the style they are looking for (such as Neapolitan).
+- They will mix, ferment, and shape the dough, which can take hours to days. They'll then bake their pizza and evaluate the results against the outcome they were hoping for, then do it all over again, perhaps with a completely different recipe or some adjustments to the first one.
+- This takes time and materials. 
+- Can we use data science to improve this process in some way?
+:::
+
+
 # Research Question
+
 
 ## Research questions
 
@@ -107,16 +112,20 @@ WORKED_EXAMPLE = "neapolitan_001"
 2. If so, can we **measure and adjust** a recipe to be closer to a particular result?
 
 ::: notes
-- So my research started, as all good research does, with the research question;
-- Can we actually take the data in a pizza dough recipe and determine what style it is?
-- If we can, then are we able to measure or adjust a recipe to be closer to a particular result?
+- To improve this process, we must answer these two questions
+- If we can answer these two things, then ideally, we can give the user a better idea of what their end result will be like before they pull their flour from the cupboard
+- Note we are particularly concerned with the pizza dough - toppings and other ingredients are personal preference
 :::
 
-# Pizza Styles
+# Pizza Styles 
 
-## Three popular styles
+::: notes
+- Before we get into the details, a quick overview of the styles we chose to focus on.
+:::
 
-:::: {.columns}
+## Three popular styles {.smaller}
+
+:::: {.columns} 
 ::: {.column width="33%"}
 ### Neapolitan
 
@@ -151,12 +160,24 @@ Images from Wikipedia via Wikimedia Commons: Bex Walton (CC BY 2.0), Hungrydudes
 :::
 
 ::: notes
-We narrowed in on the most popular styles; New York, Neapolitan, Sicillian
+We chose Neapolitan, New York, and Sicillian culinary styles.
+These are very popular and well defined styles from a culinary perspective, and can be considered as quite distinct from each other.
 
-- Summary for each, with a picture?
+Neapolitan uses unenriched doughs and finely milled flour
+
+New York style is street food and uses commercially produced bulk ingredients.
+
+Sicillian is a thicker, breadier flour that typically uses high oil and hydration.
+
+We now need recipes labeled with each of these styles to create our data.
 :::
 
 # Data
+
+::: notes
+Unfortunately, there is not a convenient dataset of pizza dough recipes that has come prelabeled.
+So I had to build my own
+:::
 
 
 ## Building an expert corpus
@@ -185,8 +206,9 @@ Markdown(
 ::::
 
 ::: notes
-- As part of these project, I built my own by finding expert recipes by real food scientists, chefs, and pizza experts. We were able to find 40 recipes across New York Style, Sicillian, and Neapolitan styles from experts, well known pizza restaurants, and other leaders in online pizza making communities.
-- Remember for later that these labels come from the recipes themselves, as provided by the experts - we will test that later.
+- I found and processed 40 recipes across New York Style, Sicillian, and Neapolitan styles written by culinary experts, well known pizza restaurants, and other leaders in online pizza making communities.
+- We intentionally keep the dataset limited to high quality recipes written by experts, as we are interested in targeting the best representations of each style.
+- These style labels come from the recipe authors themselves, usually in the title or description of the recipe. We will test and validate these labels later.
 :::
 
 ## Baker's percentages
@@ -217,7 +239,10 @@ Markdown(
 ::::
 
 ::: notes
-- The best recipes are written in baker's percentages. Doughs are usually simple and only have a few ingredients, and baker's percentages expresses these ingredients in terms of relative percentages to the weight of the flour, say, 100%, 65% water. This makes it simple to scale recipes, and for us, it creates nicely normalized representations of the recipes for modeling, such that these recipes can be compared side by side
+
+- Doughs in general always have flour, salt, yeast, and water. They are sometimes enriched with fats and sugar. A common practice is to write a recipe as baker's percentages; relative percentages of each ingredient to the weight of the flour. This standardizes the recipes and scales them, so that we can compare each recipe side by side equitably.
+- We also take note of the type of each ingredient. Flour, for example, can have a wide range of protein content, which dramatically affect the end result.
+- As such as complete recipe includes the bakers percentages, the enriched ingredients, and the type of flour, yeast, fats, and sugar.
 :::
 
 ## Baker's percentages by style
@@ -228,10 +253,16 @@ Markdown(
 viz.feature_distributions(recipes);
 ```
 
-- Neapolitan: no fat, more salt · Sicilian: highest hydration · New York: in between
+::: notes
+From our dataset, we found clear trends in the data from the initial visualizations. While all doughs have water, salt, flour, and yeast, enriching them with fats like olive oil and sugar as food for the yeast is noticable absent from Neapolitan, and more frequent in New York and Sicillian.
+:::
 
 
 # Feature Space & Centroids
+
+::: notes
+We will now use these datat to create our feature space
+:::
 
 ## "Pizza space"
 
@@ -242,7 +273,9 @@ viz.feature_distributions(recipes);
 - Now we can **measure the distance** between any two recipes
 
 ::: notes
-- We take these recipes, convert htem into the standardized format, which gives us our feature space, or "pizza space" as I like to call it. By doing this, we can now numerically measure the distance between points in pizza space, letting us understand how far a given recipe is from another.
+- For a given recipe, we z-scaled each ingredient ratios between 0 and 1, such that a change in a given ratio is relative to the ingredient
+This gives us our feature space, or "pizza space" as I like to call it, where each standardized recipe is a vector in this space.
+- By doing this, we can now measure the distance between points in pizza space, letting us understand how far a given recipe is from another.
 :::
 
 ## Style neighborhoods
@@ -259,22 +292,25 @@ viz.style_scatter(coords, style, centers);
 ```
 
 ::: notes
-- Image of principle component 2d space
-- So we take all our recipes, and based on the label provided by the recipe author, we can plot out where the Neapolitan neighborhood is, the New York neighborhood, and the sicillian.
+- Since we're interested in culinary styles, we want to understand if there are clusters of these recipes that align with the style labels.
+- IN this graph we've plotted out each recipe by the first two princple components and color-coded them by their style label. We can see some grouping already.
+- You'll notice the diamond shapes that represent the "style centroids"; let's go into detail on how these are calculated.
 :::
 
 ## Style centroids
 
-- The center of each neighborhood: the average recipe of that style
+- The center of each neighborhood: the average recipe of that style, taken feature by feature
 
 $$
-\mathbf{c}_s = \frac{1}{\lvert\mathcal{D}_s\rvert} \sum_{r \in \mathcal{D}_s} \mathbf{x}^{(r)}
+\underbrace{\mathbf{c}_s}_{\text{style centroid}} = \underbrace{\frac{1}{\lvert\mathcal{D}_s\rvert}}_{\text{divide by count}} \; \underbrace{\sum_{r \in \mathcal{D}_s} \mathbf{x}^{(r)}}_{\text{add up every recipe of style } s}
 $$
 
-- One centroid each for Neapolitan, New York, and Sicilian
+- One centroid for each of Neapolitan, New York, and Sicilian styles
 
 ::: notes
-- Furthermore, we can calculate the exact point between each neighborhood to find the center - we call this point the style centroid
+We can calculate these centroids by measuring the most central point in our feature space between each of the labeled recipes, by type. So all mid point of all the Neapolitan, the mid point of all the New York, and so on.
+
+This centroid has two main benefits; it allows us to point to the most average pizza dough formulation for a given style, even if we have not observed an actual recipe at this vector, and it allows us a baseline indication of what style a new recipe should belong to. We can measure this using affinity scores.
 :::
 
 ## Affinity scores
@@ -308,10 +344,15 @@ Markdown(
 ::::
 
 ::: notes
-- With all this work done, we can now calculate affinity scores, which put simply, represents the distance between any recipe and a centroid. We now have the means to describe how alike a recipe is to a particular style, and we can even do this in split percentages; a recipe can be 70% Neapolitan, 10% Sicillian, and 20% New York style
+- Affinity scores, put simply, represents the distance between any recipe and a centroid. They allow us to numerically describe how alike a recipe is to a particular style, and we can even do this in split percentages; a recipe can be 70% Neapolitan, 10% Sicillian, and 20% New York style, based on the ratio of distances.
+- This gives us a number we can use to adjust a starting recipe closer to a target centroid.
 :::
 
 # Recipe Optimization
+
+::: notes
+I describe this movement as recipe optimization.
+:::
 
 ## Moving a recipe toward a style
 
@@ -327,7 +368,9 @@ viz.adjustment_arrows(fig.axes[0], coords.loc[farthest], adjusted_coords, style)
 ```
 
 ::: notes
-- Now that we can measure a recipe, and we know how far it is from a centroid, we can move that recipe towards the centroid, translating that movement in pizza space to actual changes in the baker's percentages.
+- Now that we can measure a recipe, and we know how far it is from a centroid thanks to the affinity scores, we can move that recipe towards the centroid, translating that movement in feature space to actual changes in the baker's percentages and ingredients.
+- With this, it is trivial to exactly move any recipe in feature space to whatever vector we desire. This plot shows moving three recipes towards the Neapolitan centroid, again in the first two principle components.
+- However, this is not exactly what we are after; why not just use the recipe at the Neapolitan centroid if you want a Neapolitan pizza?
 :::
 
 ## Blending styles
@@ -343,8 +386,10 @@ $$
 - e.g. 60% Neapolitan, 40% New York
 
 ::: notes
-- But for many people, their ideal outcome isn't exactly a neapolitan pie, or exactly a Sicillian. Part of the fun of making pizza at home is customization.
-- So can we specify a blend of styles, and come up with a recipe that accomodates that blend? Turns out, yes!
+- Many people are looking for some blend or combination of styles that best fits their cooking environment or preferences. Part of the joy of the hobby is customization, combining multiple styles or recipes you know you like.
+- So can we specify a blend of styles, let's say 60%  Neapolitan, 40% New York, and come up with a recipe that accomodates that blend? Turns out, yes!
+- We can calculate the vector that lands at 60% to the Neapolitan centroid and 40% to the New York centroid, and produce a recipe there as well.
+- However we are still not done - many people are constrained by their access to particular ingredients, or even their preference of a particular style. If you had a sourdough culture you've been developing, you would likely want to use it in your pizza, instead of some commercial yeast. Can we do the same adjustment, but constrained?
 :::
 
 ## Constrained adjustment
@@ -361,10 +406,16 @@ $$
 - Keeps only the most impactful changes
 
 ::: notes
-- We do this using a specialized optimization function that gradually moves a recipe towards a point in pizza space. The function is parameterized; it can either exactly adjust a recipe to that point, or a penalty can be enabled to punish it for making large changes (swapping out flour types, adding or removing fats and sugars, repalcing your sourdough starter with commercial yeast, so on), which will balance the adjustment and only make the most impactful changes.
+- Also Yes!
+- We do this by penalizing the adjustment for making large changes recipe. Ratio tweaks cost very little, while swapping bread flour for all purpose flour costs more.
+- The cost function is parameterized; it can either exactly adjust a recipe to that point as we saw earlier, or we can maximize the penalty to force it to use our original ingredienets, or some balance between.
 :::
 
 # Validation
+
+::: notes
+I mentioned earlier that we would test the expert labels used in our dataset. Let's talk about that now.
+:::
 
 ## Is it all the same signal?
 
@@ -377,7 +428,7 @@ Three elements that could be subjective:
 → Test all three with classification models
 
 ::: notes
-- We have three main elements that seem somewhat subjective; the expert lables, the affinity centroids (computed from those labels), and the adjusted recipes. How can we prove that they are based in the same signal from the data?
+- We have three main elements that seem somewhat subjective; the expert lables, the affinity centroids (computed from those labels), and the adjusted recipes. How can we be confident that they are based in the same signal from the data?
 - To test this, we trained and ran classification models against all of them.
 :::
 
@@ -409,7 +460,7 @@ Markdown(
 ::::
 
 ::: notes
-- We found that the expert labels are generally well aligned.
+We performed 5 cross validation folds and 20 repeats to avoid data leakage and sampling error, given the dataset is smaller, and we report the repeat means here in the table. This gives us our in-sample accuracy scores, which again, we are using to confirm there is consistency in the expert labels. We also see that while the supervised models better captured interaction effects, our affinity baseline using centroid distance improved upon simple majority class base rates.
 :::
 
 ## Centroids agree with the labels
@@ -427,7 +478,7 @@ viz.confusion_matrices({
 - The affinity centroid baseline makes similar calls to the best models
 
 ::: notes
-- We also compared to the affinity centroids to make sure the centroid didn't drift from the labeled styles
+Comparing the affinity baselines in more detail, we see that they tend to agree with the supervised models, losing a bit of accuracy for New York and Siciliian styles.
 :::
 
 ## Adjusted recipes land in the right neighborhood
@@ -440,6 +491,7 @@ viz.confusion_matrices({
 
 ::: notes
 - We then finally took each recipe in our corpus and adjusted it towards another style, passing those resulting recipes through the classifiers again to show the adjusted recipes reliably landed in the correct style neighborhood.
+- The classifiers agreed with the constrained adjustments highly - nearly perfectly for Neapolitan and Sicillian styles, and about 80% for New York style
 :::
 
 # Conclusion
@@ -478,11 +530,10 @@ viz.confusion_matrices({
 
 ## Thank you {.center}
 
-Questions?
-
 ::: notes
-- This concludes my capstone presentation. I hope this inspires some data driven pizza making.
+This concludes the presentation. Please consider reading the full paper for additional details about the data, the modeling, and the optimization functions. Thank you!
 :::
+
 
 # Appendix {.appendix-divider}
 
@@ -524,6 +575,6 @@ $$
 
 ## Limitations
 
-- Small pilot corpus (n = 40): wide uncertainty
+- Small pilot corpus (n = 40)
 - Process variables (fermentation, shaping, baking) not encoded
 - Adjusted formulas are untested in a real kitchen
