@@ -35,3 +35,6 @@ ideas.md
 
 # Quarto render intermediates
 *.quarto_ipynb*
+
+/.claude/*
+CLAUDE.md
