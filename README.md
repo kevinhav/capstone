@@ -4,6 +4,8 @@ CUNY MSDS capstone: can a low-dimensional, domain-informed representation of dou
 formulations distinguish pizza styles well enough to recommend recipe adjustments?
 See [docs/proposal.md](docs/proposal.md) and [docs/project_plan.md](docs/project_plan.md).
 
+Check out the app at https://nmhkweguaiojazj8q6ufqo.streamlit.app/
+
 ## Setup
 
 ```bash
