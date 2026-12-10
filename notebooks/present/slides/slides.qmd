@@ -11,7 +11,7 @@ format:
     transition: none
     fig-format: svg
     fig-align: center
-    embed-resources: false
+    embed-resources: true
     preview-links: auto
 execute:
   echo: false
